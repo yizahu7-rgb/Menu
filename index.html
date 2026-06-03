@@ -361,6 +361,13 @@
     pointer-events:auto;
     transform:translateX(0);
   }
+  .root-item:hover > .flyout > .flyout-list > .level2-item.default-third > .flyout-third,
+  .root-item:focus-within > .flyout > .flyout-list > .level2-item.default-third > .flyout-third{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateX(0);
+  }
   .cascade-menu:has(> .root-item:hover) > .root-item:not(:hover) > .flyout{
     opacity:0;
     visibility:hidden;
@@ -393,21 +400,27 @@
     margin:0;
     padding:6px 0;
   }
-  .flyout-list.two-column{
+  .third-list{
     display:grid;
-    grid-template-rows:repeat(8, 42px);
+    grid-auto-rows:56px;
+    padding:10px;
+    gap:0;
+  }
+  .third-list.two-column{
+    display:grid;
+    grid-template-rows:repeat(8, 56px);
     grid-auto-flow:column;
-    grid-auto-columns:318px;
+    grid-auto-columns:360px;
     align-items:stretch;
   }
-  .flyout-list.two-column li{
+  .third-list li{
     min-width:0;
   }
-  .flyout-list.two-column .flyout-trigger{
-    height:42px;
+  .third-list .flyout-trigger{
+    height:56px;
   }
   .level2-item{
-    position:relative;
+    position:static;
     list-style:none;
   }
   .flyout-trigger{
@@ -439,16 +452,45 @@
   }
   .flyout-third{
     left:100%;
-    top:-1px;
-    width:318px;
+    top:0;
+    width:360px;
     max-height:calc(100vh - 90px);
-    overflow:auto;
+    overflow:visible;
     z-index:4;
   }
   .flyout-third.two-column{
-    width:636px;
+    width:720px;
     max-height:none;
     overflow:visible;
+  }
+  .third-list .flyout-trigger{
+    justify-content:flex-start;
+    gap:12px;
+    padding:0 14px;
+    border-radius:3px;
+  }
+  .third-icon{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    flex:none;
+    box-shadow:0 8px 18px rgba(255,174,49,.22);
+  }
+  .third-icon.orange{
+    background:linear-gradient(180deg,#ffc24c 0%,#ffad20 100%);
+  }
+  .third-icon.teal{
+    background:linear-gradient(180deg,#39d3d0 0%,#16b9bd 100%);
+    box-shadow:0 8px 18px rgba(22,185,189,.2);
+  }
+  .third-icon .icon{
+    width:19px;
+    height:19px;
+    color:#fff;
+    stroke-width:2.3;
   }
   .leaf-dot{
     width:5px;
@@ -1213,6 +1255,7 @@
     database:"#i-database",
     chart:"#i-chart"
   };
+  const thirdIconSymbols = ["#i-briefcase", "#i-calendar", "#i-chart", "#i-database", "#i-settings", "#i-home", "#i-star", "#i-export"];
 
   const menuRoot = document.querySelector("#cascadeMenu");
   const workspaceShell = document.querySelector("#workspaceShell");
@@ -1222,6 +1265,11 @@
 
   function svgIcon(symbol, extraClass = ""){
     return `<svg class="icon ${extraClass}"><use href="${symbol}"></use></svg>`;
+  }
+
+  function thirdMenuIcon(index){
+    const tone = index % 3 === 1 ? "teal" : "orange";
+    return `<span class="third-icon ${tone}">${svgIcon(thirdIconSymbols[index % thirdIconSymbols.length])}</span>`;
   }
 
   function chooseTitle(label){
@@ -1260,17 +1308,19 @@
           </li>
         `;
       }
-      const children = group.children.map(second => {
+      const defaultThirdIndex = group.children.findIndex(item => Array.isArray(item.children) && item.children.length > 0);
+      const children = group.children.map((second, secondIndex) => {
         const hasChildren = Array.isArray(second.children) && second.children.length > 0;
         const needsTwoColumns = hasChildren && second.children.length > 8;
         const thirdPanel = hasChildren ? `
           <div class="flyout flyout-third ${needsTwoColumns ? "two-column" : ""}" role="menu">
             <div class="flyout-head"><span>${second.title}</span></div>
-            <ul class="flyout-list ${needsTwoColumns ? "two-column" : ""}">
-              ${second.children.map(third => `
+            <ul class="flyout-list third-list ${needsTwoColumns ? "two-column" : ""}">
+              ${second.children.map((third, thirdIndex) => `
                 <li>
                   <button class="flyout-trigger leaf menu-action" data-root="${group.title}" data-second="${second.title}" data-third="${third}">
-                    <span>${third}</span><span class="leaf-dot"></span>
+                    ${thirdMenuIcon(thirdIndex)}
+                    <span>${third}</span>
                   </button>
                 </li>
               `).join("")}
@@ -1278,7 +1328,7 @@
           </div>
         ` : "";
         return `
-          <li class="level2-item">
+          <li class="level2-item ${secondIndex === defaultThirdIndex ? "default-third" : ""}">
             <button class="flyout-trigger ${hasChildren ? "menu-action" : "leaf menu-action"}" data-root="${group.title}" data-second="${second.title}">
               <span>${second.title}</span>
               ${hasChildren ? svgIcon("#i-chevron") : `<span class="leaf-dot"></span>`}
