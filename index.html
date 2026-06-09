@@ -24,8 +24,8 @@
     --text-2:#4d5866;
     --text-3:#7b8491;
     --text-4:#a4acb7;
-    --side-bg:#FBFDFF;
-    --side-line:#e5e5e5;
+    --side-bg:#ffffff;
+    --side-line:#eeeeee;
     --side-text:#2f2f2f;
     --side-muted:#5f6368;
     --side-hover:#F3F6FB;
@@ -139,7 +139,7 @@
   .top-nav{
     display:flex;
     align-items:center;
-    gap:32px;
+    gap:24px;
     height:60px;
     min-width:0;
     flex:1;
@@ -350,14 +350,12 @@
     left:228px;
     top:0;
     bottom:0;
-    width:760px;
+    width:928px;
     height:auto;
     max-height:none;
     overflow:hidden;
     background:#fff;
-    border:1px solid var(--line);
     border-radius:3px;
-    box-shadow:var(--shadow);
     opacity:0;
     visibility:hidden;
     pointer-events:none;
@@ -365,6 +363,7 @@
     transition:opacity .16s ease,transform .16s ease,visibility .16s ease;
     scrollbar-width:thin;
     scrollbar-color:#c5ccd6 transparent;
+    z-index:35;
   }
   .flyout::-webkit-scrollbar{width:7px}
   .flyout::-webkit-scrollbar-thumb{
@@ -413,7 +412,10 @@
     display:grid;
     grid-template-columns:200px minmax(0,1fr);
     height:calc(100% - 40px);
-    font-size:12px;
+    font-size:14px;
+  }
+  .mega-panel.no-cats{
+    grid-template-columns:minmax(0,1fr);
   }
   .mega-cats{
     border-right:1px solid #edf0f4;
@@ -434,7 +436,7 @@
     gap:10px;
     padding:0 16px 0 22px;
     color:#2d333c;
-    font-size:12px;
+    font-size:14px;
     line-height:1.35;
     transition:background-color .16s ease,color .16s ease;
   }
@@ -459,7 +461,7 @@
     padding:18px 22px 22px 22px;
     overflow:auto;
     display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:repeat(3,280px);
     align-content:start;
     gap:22px 28px;
   }
@@ -475,11 +477,14 @@
   .mega-section{
     min-width:0;
   }
+  .mega-subsection + .mega-subsection{
+    margin-top:18px;
+  }
   .mega-section-title{
     margin:0 0 10px;
     padding:0;
     color:#222831;
-    font-size:12px;
+    font-size:14px;
     font-weight:700;
     line-height:1.35;
   }
@@ -510,7 +515,7 @@
     padding:0;
     color:#4a5360;
     text-align:left;
-    font-size:12px;
+    font-size:14px;
     transition:color .16s ease;
     z-index:0;
   }
@@ -560,6 +565,56 @@
     height:15px;
     color:#fff;
     stroke-width:2.25;
+  }
+  .app.quality2-mode .flyout{
+    left:228px;
+    right:auto;
+    bottom:auto;
+    width:calc(100vw - 228px);
+    height:auto;
+    min-height:0;
+    overflow:visible;
+  }
+  .app.quality2-mode .flyout-head{
+    height:44px;
+    padding:0 max(24px,calc((100vw - 228px - 1008px) / 2));
+  }
+  .app.quality2-mode .mega-panel{
+    height:auto;
+  }
+  .app.quality2-mode .mega-panel.no-cats{
+    display:block;
+  }
+  .app.quality2-mode .mega-content{
+    width:100%;
+    padding:18px max(24px,calc((100vw - 228px - 1008px) / 2)) 30px;
+    overflow:visible;
+    grid-template-columns:minmax(0,1008px);
+    justify-content:center;
+    align-content:start;
+    gap:42px;
+  }
+  .app.quality2-mode .mega-section{
+    width:1008px;
+  }
+  .app.quality2-mode .mega-panel.is-filtered .mega-content{
+    grid-template-columns:minmax(0,1008px);
+  }
+  .app.quality2-mode .mega-section-title{
+    margin-bottom:18px;
+  }
+  .app.quality2-mode .mega-items{
+    grid-template-columns:repeat(4,228px);
+    gap:18px 32px;
+  }
+  .app.quality2-mode .mega-item-btn{
+    min-height:36px;
+    gap:10px;
+    font-size:14px;
+  }
+  .app.quality2-mode .mega-item-btn::before{
+    left:-8px;
+    right:-8px;
   }
   .workspace.menu-collapsed .side-head{
     justify-content:center;
@@ -619,10 +674,37 @@
     left:228px;
   }
   .main{
+    position:relative;
+    z-index:1;
     min-width:0;
     min-height:0;
     background:var(--canvas);
     overflow:auto;
+  }
+  .main::before{
+    content:"";
+    position:fixed;
+    left:228px;
+    right:0;
+    top:60px;
+    bottom:0;
+    background:#000;
+    opacity:0;
+    pointer-events:none;
+    z-index:20;
+    transition:opacity .16s ease;
+  }
+  .workspace.menu-collapsed .main::before{
+    left:72px;
+  }
+  .workspace.menu-collapsed.menu-hover-ready:has(.sidebar:hover) .main::before,
+  .workspace:has(.root-item:hover > .flyout) .main::before,
+  .workspace:has(.root-item:focus-within > .flyout) .main::before{
+    left:228px;
+  }
+  .workspace:has(.root-item:hover > .flyout) .main::before,
+  .workspace:has(.root-item:focus-within > .flyout) .main::before{
+    opacity:.4;
   }
   .tabs{
     height:35px;
@@ -969,7 +1051,8 @@
     <div class="top-divider"></div>
     <nav class="top-nav" aria-label="顶部模块">
       <a class="top-link" href="#">智能制程</a>
-      <a class="top-link active" href="#">质量运营</a>
+      <a class="top-link active" href="#" data-menu-mode="quality">质量运营</a>
+      <a class="top-link" href="#" data-menu-mode="quality2">质量运营2</a>
       <a class="top-link" href="#">设备管理</a>
       <a class="top-link" href="#">供应商</a>
       <a class="top-link" href="#">仓储物流</a>
@@ -992,11 +1075,11 @@
     </div>
   </header>
 
-  <div class="workspace" id="workspaceShell">
+  <div class="workspace menu-collapsed menu-hover-ready" id="workspaceShell">
     <aside class="sidebar">
       <div class="side-head">
         <strong id="sideCurrent">质量运营</strong>
-        <button class="collapse-toggle" id="collapseToggle" type="button" aria-label="收起菜单" aria-expanded="true">
+        <button class="collapse-toggle" id="collapseToggle" type="button" aria-label="展开菜单" aria-expanded="false">
           <span class="collapse-icon" aria-hidden="true"></span>
         </button>
       </div>
@@ -1305,10 +1388,13 @@
   };
   const terminalIconSymbols = ["#i-briefcase", "#i-calendar", "#i-chart", "#i-database", "#i-settings", "#i-home", "#i-star", "#i-export"];
 
+  const appShell = document.querySelector(".app");
+  const topModeLinks = document.querySelectorAll(".top-link[data-menu-mode]");
   const menuRoot = document.querySelector("#cascadeMenu");
   const workspaceShell = document.querySelector("#workspaceShell");
   const sidebar = document.querySelector(".sidebar");
   const collapseToggle = document.querySelector("#collapseToggle");
+  const sideCurrent = document.querySelector("#sideCurrent");
   const activeTabTitle = document.querySelector("#activeTabTitle");
   const tableTitle = document.querySelector("#tableTitle");
 
@@ -1323,6 +1409,34 @@
 
   function getTerminalItems(second){
     return Array.isArray(second.children) && second.children.length ? second.children : [second.title];
+  }
+
+  function hasFourthLevel(group){
+    return group.children?.some(second =>
+      Array.isArray(second.children) && second.children.some(item => typeof item === "object" && Array.isArray(item.children))
+    );
+  }
+
+  function normalizeTerminalLabel(item){
+    return typeof item === "object" ? item.title : item;
+  }
+
+  function renderMegaItems(items, groupTitle, secondTitle, seedIndex){
+    return `
+      <ul class="mega-items ${items.length > 8 ? "long" : ""}">
+        ${items.map((item, itemIndex) => {
+          const label = normalizeTerminalLabel(item);
+          return `
+            <li class="mega-item">
+              <button class="mega-item-btn menu-action" data-root="${groupTitle}" data-second="${secondTitle}" data-third="${label}">
+                ${terminalIcon(seedIndex + itemIndex)}
+                <span>${label}</span>
+              </button>
+            </li>
+          `;
+        }).join("")}
+      </ul>
+    `;
   }
 
   function chooseTitle(label){
@@ -1359,18 +1473,20 @@
           </li>
         `;
       }
-      const categories = group.children.map((second, secondIndex) => {
+      const hasLevelFour = hasFourthLevel(group);
+      const categories = hasLevelFour ? group.children.map((second, secondIndex) => {
         const sectionId = `section-${groupIndex}-${secondIndex}`;
         return `
-          <button class="mega-cat" type="button" data-filter="${sectionId}">
+          <button class="mega-cat ${secondIndex === 0 ? "active" : ""}" type="button" data-filter="${sectionId}">
             <span>${second.title}</span>
             ${svgIcon("#i-chevron")}
           </button>
         `;
-      }).join("");
+      }).join("") : "";
       const contentChildren = group.children
         .map((second, secondIndex) => ({second, secondIndex, terminalCount:getTerminalItems(second).length}))
         .sort((a, b) => {
+          if(hasLevelFour) return a.secondIndex - b.secondIndex;
           const aLong = a.terminalCount > 8 ? 1 : 0;
           const bLong = b.terminalCount > 8 ? 1 : 0;
           return aLong - bLong || a.secondIndex - b.secondIndex;
@@ -1378,22 +1494,36 @@
       const sections = contentChildren.map(({second, secondIndex}) => {
         const sectionId = `section-${groupIndex}-${secondIndex}`;
         const terminals = getTerminalItems(second);
+        const sectionActiveClass = hasLevelFour && secondIndex === 0 ? " active" : "";
+        const sectionBody = hasLevelFour
+          ? terminals.map((third, thirdIndex) => {
+              if(typeof third === "object" && Array.isArray(third.children)){
+                return `
+                  <div class="mega-subsection">
+                    <h3 class="mega-section-title">${third.title}</h3>
+                    ${renderMegaItems(third.children, group.title, third.title, secondIndex + thirdIndex)}
+                  </div>
+                `;
+              }
+              return `
+                <div class="mega-subsection">
+                  <h3 class="mega-section-title">${second.title}</h3>
+                  ${renderMegaItems([third], group.title, second.title, secondIndex + thirdIndex)}
+                </div>
+              `;
+            }).join("")
+          : `
+              <h3 class="mega-section-title">${second.title}</h3>
+              ${renderMegaItems(terminals, group.title, second.title, secondIndex)}
+            `;
         return `
-          <section class="mega-section" data-section="${sectionId}">
-            <h3 class="mega-section-title">${second.title}</h3>
-            <ul class="mega-items ${terminals.length > 8 ? "long" : ""}">
-              ${terminals.map((item, itemIndex) => `
-                <li class="mega-item">
-                  <button class="mega-item-btn menu-action" data-root="${group.title}" data-second="${second.title}" data-third="${item}">
-                    ${terminalIcon(secondIndex + itemIndex)}
-                    <span>${item}</span>
-                  </button>
-                </li>
-              `).join("")}
-            </ul>
+          <section class="mega-section${sectionActiveClass}" data-section="${sectionId}">
+            ${sectionBody}
           </section>
         `;
       }).join("");
+      const panelMode = hasLevelFour ? "has-cats is-filtered" : "no-cats";
+      const defaultFilter = hasLevelFour ? ` data-default-filter="section-${groupIndex}-0"` : "";
       return `
         <li class="root-item ${group.active ? "active" : ""}">
           <button class="root-trigger menu-action" data-root="${group.title}">
@@ -1409,14 +1539,8 @@
                 <span>${group.title}</span>
               </span>
             </div>
-            <div class="mega-panel">
-              <div class="mega-cats" aria-label="${group.title} 二级分类">
-                <button class="mega-cat active" type="button" data-filter="all">
-                  <span>全部</span>
-                  ${svgIcon("#i-chevron")}
-                </button>
-                ${categories}
-              </div>
+            <div class="mega-panel ${panelMode}"${defaultFilter}>
+              ${hasLevelFour ? `<div class="mega-cats" aria-label="${group.title} 二级分类">${categories}</div>` : ""}
               <div class="mega-content">${sections}</div>
             </div>
           </div>
@@ -1428,7 +1552,7 @@
       button.addEventListener("click", () => setActive(button));
     });
     menuRoot.querySelectorAll(".mega-panel").forEach(panel => {
-      panel.addEventListener("mouseleave", () => setMegaFilter(panel, "all"));
+      panel.addEventListener("mouseleave", () => setMegaFilter(panel, panel.dataset.defaultFilter || "all"));
     });
     menuRoot.querySelectorAll(".mega-cat").forEach(button => {
       const panel = button.closest(".mega-panel");
@@ -1451,6 +1575,16 @@
   }
 
   renderMenu();
+
+  topModeLinks.forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const isQuality2 = link.dataset.menuMode === "quality2";
+      topModeLinks.forEach(item => item.classList.toggle("active", item === link));
+      appShell.classList.toggle("quality2-mode", isQuality2);
+      sideCurrent.textContent = link.textContent.trim();
+    });
+  });
 
   collapseToggle.addEventListener("click", () => {
     const collapsed = workspaceShell.classList.toggle("menu-collapsed");
