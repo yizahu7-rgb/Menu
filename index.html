@@ -24,6 +24,12 @@
     --text-2:#4d5866;
     --text-3:#7b8491;
     --text-4:#a4acb7;
+    --side-bg:#FBFDFF;
+    --side-line:#e5e5e5;
+    --side-text:#2f2f2f;
+    --side-muted:#5f6368;
+    --side-hover:#F3F6FB;
+    --side-active:#E9ECF0;
     --red:#f54a4f;
     --shadow:0 14px 36px rgba(27,38,56,.13);
     --shadow-soft:0 8px 24px rgba(26,39,59,.08);
@@ -32,14 +38,15 @@
   html,body{
     margin:0;
     min-width:1440px;
-    min-height:100%;
+    height:1080px;
+    min-height:1080px;
     font-family:var(--font);
     color:var(--text);
     background:var(--canvas);
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
   }
-  body{font-size:14px}
+  body{font-size:12px}
   button,input{font:inherit}
   button{cursor:pointer}
   svg{display:block}
@@ -53,7 +60,6 @@
     fill:none;
     flex:none;
   }
-  .collapse-mark,
   .tab-close{
     stroke:currentColor;
     stroke-width:2;
@@ -62,7 +68,8 @@
     fill:none;
   }
   .app{
-    min-height:100vh;
+    height:1080px;
+    min-height:1080px;
     display:grid;
     grid-template-rows:60px minmax(0,1fr);
   }
@@ -94,11 +101,11 @@
     display:grid;
     place-items:center;
     font-weight:900;
-    font-size:16px;
+    font-size:12px;
     letter-spacing:-.07em;
   }
   .brand-text{
-    font-size:16px;
+    font-size:14px;
     font-weight:600;
     color:#d5dbe3;
     white-space:nowrap;
@@ -144,21 +151,11 @@
     color:#cbd3dd;
     text-decoration:none;
     font-weight:600;
-    font-size:16px;
+    font-size:14px;
     white-space:nowrap;
     position:relative;
   }
   .top-link.active{color:#fff}
-  .top-link.active::after{
-    content:"";
-    position:absolute;
-    left:18px;
-    right:18px;
-    bottom:0;
-    height:3px;
-    background:var(--blue);
-    border-radius:3px 3px 0 0;
-  }
   .top-actions{
     display:flex;
     align-items:center;
@@ -183,7 +180,7 @@
     outline:0;
     background:transparent;
     color:#d8dde5;
-    font-size:14px;
+    font-size:12px;
   }
   .global-search input::placeholder{color:#808893}
   .top-icon{
@@ -214,8 +211,8 @@
   .workspace{
     min-height:0;
     display:grid;
-    grid-template-columns:250px minmax(0,1fr);
-    overflow:hidden;
+    grid-template-columns:228px minmax(0,1fr);
+    overflow:visible;
     transition:grid-template-columns .22s ease;
   }
   .workspace.menu-collapsed{
@@ -225,11 +222,13 @@
     position:relative;
     z-index:30;
     min-height:0;
+    width:228px;
     overflow:visible;
-    background:var(--surface);
-    border-right:1px solid var(--line);
+    background:var(--side-bg);
+    border-right:1px solid var(--side-line);
     display:flex;
     flex-direction:column;
+    transition:width .22s ease,box-shadow .22s ease;
   }
   .side-head{
     height:50px;
@@ -237,11 +236,11 @@
     align-items:center;
     justify-content:space-between;
     padding:0 25px 0 27px;
-    color:var(--text-2);
-    border-bottom:1px solid #edf0f4;
+    color:var(--side-muted);
+    border-bottom:1px solid var(--side-line);
   }
   .side-head strong{
-    font-size:14px;
+    font-size:12px;
     font-weight:500;
   }
   .collapse-toggle{
@@ -250,31 +249,49 @@
     border:0;
     border-radius:3px;
     background:transparent;
-    color:#9aa3ae;
+    color:var(--side-muted);
     display:grid;
     place-items:center;
     padding:0;
     transition:background-color .16s ease,color .16s ease,transform .16s ease;
   }
   .collapse-toggle:hover{
-    background:#f2f5f9;
-    color:#5d6672;
+    background:var(--side-hover);
+    color:var(--side-text);
   }
-  .collapse-mark{
-    width:18px;
-    height:18px;
-    color:#9aa3ae;
-    transition:transform .18s ease;
+  .collapse-icon{
+    position:relative;
+    width:16px;
+    height:16px;
+    box-sizing:border-box;
+    border:1.6px solid currentColor;
+    border-radius:5px;
+    color:currentColor;
+    transition:color .16s ease,transform .18s ease;
+  }
+  .collapse-icon::before{
+    content:"";
+    position:absolute;
+    top:3px;
+    bottom:3px;
+    left:4px;
+    width:1.6px;
+    border-radius:2px;
+    background:currentColor;
+    transition:left .18s ease;
+  }
+  .collapse-toggle:hover .collapse-icon{
+    color:currentColor;
   }
   .cascade-menu{
     list-style:none;
-    margin:24px 0 0;
+    margin:18px 0 0;
     padding:0 0 12px;
     display:grid;
-    gap:6px;
+    gap:2px;
   }
   .root-item{
-    position:relative;
+    position:static;
     list-style:none;
     padding:0 14px;
   }
@@ -292,10 +309,10 @@
     transition:background-color .16s ease,color .16s ease;
   }
   .root-trigger{
-    height:46px;
+    height:42px;
     padding:0 13px;
     border-radius:3px;
-    color:#303740;
+    color:var(--side-text);
   }
   .root-trigger-main{
     display:flex;
@@ -304,37 +321,39 @@
     min-width:0;
   }
   .root-trigger .icon{
-    color:#3a424c;
+    color:currentColor;
     stroke-width:2;
   }
   .root-title{
-    font-size:16px;
+    font-size:14px;
     font-weight:400;
     white-space:nowrap;
   }
-  .root-item:hover > .root-trigger,
-  .root-item:focus-within > .root-trigger,
   .root-item.active > .root-trigger{
+    color:var(--blue);
+    background:linear-gradient(90deg,#f2f7ff 0%,#e9f3ff 100%);
+  }
+  .root-item:hover > .root-trigger,
+  .root-item:focus-within > .root-trigger{
+    background:var(--side-hover);
+  }
+  .root-item.active:hover > .root-trigger,
+  .root-item.active:focus-within > .root-trigger{
     color:var(--blue);
     background:linear-gradient(90deg,#f2f7ff 0%,#e9f3ff 100%);
   }
   .root-item:hover > .root-trigger .icon,
   .root-item:focus-within > .root-trigger .icon,
-  .root-item.active > .root-trigger .icon{color:var(--blue)}
-  .cascade-menu:has(.root-item:hover) .root-item.active:not(:hover) > .root-trigger{
-    color:#303740;
-    background:transparent;
-  }
-  .cascade-menu:has(.root-item:hover) .root-item.active:not(:hover) > .root-trigger .icon{
-    color:#3a424c;
-  }
+  .root-item.active > .root-trigger .icon{color:currentColor}
   .flyout{
     position:absolute;
-    left:100%;
+    left:228px;
     top:0;
-    width:274px;
-    max-height:calc(100vh - 88px);
-    overflow:visible;
+    bottom:0;
+    width:760px;
+    height:auto;
+    max-height:none;
+    overflow:hidden;
     background:#fff;
     border:1px solid var(--line);
     border-radius:3px;
@@ -342,7 +361,7 @@
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-    transform:translateX(-8px);
+    transform:translateY(-4px);
     transition:opacity .16s ease,transform .16s ease,visibility .16s ease;
     scrollbar-width:thin;
     scrollbar-color:#c5ccd6 transparent;
@@ -353,34 +372,25 @@
     border-radius:8px;
   }
   .root-item:hover > .flyout,
-  .root-item:focus-within > .flyout,
-  .level2-item:hover > .flyout,
-  .level2-item:focus-within > .flyout{
+  .root-item:focus-within > .flyout{
     opacity:1;
     visibility:visible;
     pointer-events:auto;
-    transform:translateX(0);
+    transform:translateY(0);
   }
   .cascade-menu:has(> .root-item:hover) > .root-item:not(:hover) > .flyout{
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-    transform:translateX(-8px);
-  }
-  .flyout-list:has(> .level2-item:hover) > .level2-item:not(:hover) > .flyout{
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translateX(-8px);
+    transform:translateY(-4px);
   }
   .flyout-head{
-    height:42px;
+    height:40px;
     display:flex;
     align-items:center;
-    justify-content:space-between;
     padding:0 15px;
     border-bottom:1px solid #edf0f4;
-    background:#fafbfc;
+    background:#fff;
     color:#272d35;
     font-size:14px;
     font-weight:700;
@@ -388,132 +398,225 @@
     top:0;
     z-index:2;
   }
-  .flyout-list{
-    list-style:none;
-    margin:0;
-    padding:6px 0;
-  }
-  .flyout-list.two-column{
-    display:grid;
-    grid-template-rows:repeat(8, 42px);
-    grid-auto-flow:column;
-    grid-auto-columns:318px;
-    align-items:stretch;
-  }
-  .flyout-list.two-column li{
+  .flyout-head-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
     min-width:0;
   }
-  .flyout-list.two-column .flyout-trigger{
-    height:42px;
+  .flyout-head-title .icon{
+    width:16px;
+    height:16px;
+    color:currentColor;
   }
-  .level2-item{
-    position:relative;
-    list-style:none;
+  .mega-panel{
+    display:grid;
+    grid-template-columns:200px minmax(0,1fr);
+    height:calc(100% - 40px);
+    font-size:12px;
   }
-  .flyout-trigger{
-    min-height:42px;
-    padding:0 13px 0 16px;
+  .mega-cats{
+    border-right:1px solid #edf0f4;
+    background:#fbfcfe;
+    padding:8px 0;
+    overflow:auto;
+  }
+  .mega-cat{
+    width:100%;
+    min-height:40px;
+    border:0;
+    background:transparent;
     color:#2d333c;
-    font-size:14px;
+    text-align:left;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:0 16px 0 22px;
+    color:#2d333c;
+    font-size:12px;
     line-height:1.35;
+    transition:background-color .16s ease,color .16s ease;
   }
-  .flyout-trigger span:first-child{
+  .mega-cat span:first-child{
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
   }
-  .level2-item:hover > .flyout-trigger,
-  .level2-item:focus-within > .flyout-trigger,
-  .level2-item.active > .flyout-trigger{
+  .mega-cat:hover{
+    background:var(--side-hover);
+  }
+  .mega-cat.active{
     color:var(--blue);
     background:var(--blue-soft);
   }
-  .flyout-list:has(> .level2-item:hover) > .level2-item:not(:hover) > .flyout-trigger{
-    color:#2d333c;
-    background:transparent;
+  .mega-cat .icon{
+    width:13px;
+    height:13px;
+    color:currentColor;
   }
-  .flyout-trigger.leaf:hover,
-  .flyout-trigger.leaf:focus-visible{
-    color:var(--blue);
-    background:#f7fbff;
-  }
-  .flyout-third{
-    left:100%;
-    top:-1px;
-    width:318px;
-    max-height:calc(100vh - 90px);
+  .mega-content{
+    padding:18px 22px 22px 22px;
     overflow:auto;
-    z-index:4;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-content:start;
+    gap:22px 28px;
   }
-  .flyout-third.two-column{
-    width:636px;
-    max-height:none;
-    overflow:visible;
+  .mega-panel.is-filtered .mega-content{
+    grid-template-columns:minmax(0,1fr);
   }
-  .leaf-dot{
-    width:5px;
-    height:5px;
-    border-radius:50%;
-    background:#c8d0dc;
-    flex:none;
+  .mega-panel.is-filtered .mega-section{
+    display:none;
   }
-  .level2-item:hover > .flyout-trigger .leaf-dot,
-  .flyout-trigger.leaf:hover .leaf-dot{background:var(--blue)}
-  .side-bottom{
-    margin:auto 17px 20px;
-    height:45px;
+  .mega-panel.is-filtered .mega-section.active{
+    display:block;
+  }
+  .mega-section{
+    min-width:0;
+  }
+  .mega-section-title{
+    margin:0 0 10px;
+    padding:0;
+    color:#222831;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.35;
+  }
+  .mega-items{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:3px;
+  }
+  .mega-panel.is-filtered .mega-items.long{
+    grid-template-columns:repeat(2,minmax(220px,1fr));
+    gap:6px 18px;
+  }
+  .mega-item{
+    min-width:0;
+  }
+  .mega-item-btn{
+    position:relative;
+    width:100%;
+    min-height:38px;
+    border:0;
+    border-radius:3px;
+    background:transparent;
     display:flex;
     align-items:center;
-    gap:11px;
-    padding:0 13px;
-    border:1px solid #edf0f5;
-    border-radius:4px;
-    color:#303740;
-    background:linear-gradient(180deg,#fff,#fbfcfe);
-    box-shadow:0 6px 18px rgba(38,55,80,.04);
-    font-weight:700;
+    gap:10px;
+    padding:0;
+    color:#4a5360;
+    text-align:left;
+    font-size:12px;
+    transition:color .16s ease;
+    z-index:0;
   }
-  .favorite-icon{
-    width:18px;
-    height:18px;
-    border-radius:4px;
+  .mega-item-btn:hover,
+  .mega-item-btn:focus-visible{
+    outline:none;
+  }
+  .mega-item-btn::before{
+    content:"";
+    position:absolute;
+    left:-8px;
+    right:0;
+    top:0;
+    bottom:0;
+    border-radius:3px;
+    background:var(--side-hover);
+    opacity:0;
+    transition:opacity .16s ease;
+    z-index:-1;
+  }
+  .mega-item-btn:hover::before,
+  .mega-item-btn:focus-visible::before{
+    opacity:1;
+  }
+  .mega-item-btn span:last-child{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .mega-item-icon{
+    width:26px;
+    height:26px;
+    border-radius:7px;
     display:grid;
     place-items:center;
     color:#fff;
-    background:linear-gradient(180deg,#67a9ff,#2386f7);
+    flex:none;
+    background:linear-gradient(180deg,#ffc24c 0%,#ffad20 100%);
+    box-shadow:0 8px 18px rgba(255,174,49,.18);
+  }
+  .mega-item-icon.teal{
+    background:linear-gradient(180deg,#39d3d0 0%,#16b9bd 100%);
+    box-shadow:0 8px 18px rgba(22,185,189,.18);
+  }
+  .mega-item-icon .icon{
+    width:15px;
+    height:15px;
+    color:#fff;
+    stroke-width:2.25;
   }
   .workspace.menu-collapsed .side-head{
     justify-content:center;
     padding:0;
   }
+  .workspace.menu-collapsed .sidebar{
+    width:72px;
+  }
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover{
+    width:228px;
+    box-shadow:8px 0 22px rgba(20,34,54,.08);
+  }
   .workspace.menu-collapsed .side-head strong,
-  .workspace.menu-collapsed .root-title,
-  .workspace.menu-collapsed .side-bottom span:not(.favorite-icon),
-  .workspace.menu-collapsed .side-bottom > .icon{
+  .workspace.menu-collapsed .root-title{
     display:none;
   }
-  .workspace.menu-collapsed .collapse-mark{
-    transform:rotate(180deg);
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .side-head{
+    justify-content:space-between;
+    padding:0 25px 0 27px;
+  }
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .side-head strong,
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-title{
+    display:inline-flex;
+  }
+  .workspace.menu-collapsed .collapse-icon::before{
+    left:8px;
+  }
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .collapse-icon::before{
+    left:4px;
   }
   .workspace.menu-collapsed .cascade-menu{
-    margin-top:24px;
+    margin-top:18px;
   }
   .workspace.menu-collapsed .root-item{
     padding:0 10px;
+  }
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-item{
+    padding:0 14px;
   }
   .workspace.menu-collapsed .root-trigger{
     justify-content:center;
     padding:0;
   }
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-trigger{
+    justify-content:space-between;
+    padding:0 13px;
+  }
   .workspace.menu-collapsed .root-trigger-main{
     justify-content:center;
     gap:0;
   }
-  .workspace.menu-collapsed .side-bottom{
-    width:42px;
-    justify-content:center;
-    margin:auto auto 20px;
-    padding:0;
+  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-trigger-main{
+    justify-content:flex-start;
+    gap:13px;
+  }
+  .workspace.menu-collapsed .flyout{
+    left:228px;
   }
   .main{
     min-width:0;
@@ -523,7 +626,7 @@
   }
   .tabs{
     height:35px;
-    background:#fff;
+    background:var(--side-bg);
     border-bottom:1px solid var(--line);
     display:flex;
     align-items:center;
@@ -538,7 +641,7 @@
     align-items:center;
     gap:12px;
     flex:none;
-    font-size:14px;
+    font-size:12px;
   }
   .tab.active{
     background:#f4f7fb;
@@ -589,7 +692,7 @@
     background:transparent;
     color:#242a31;
     padding:0 0 10px;
-    font-size:16px;
+    font-size:14px;
   }
   .status-tab.active{
     color:var(--blue);
@@ -644,7 +747,7 @@
     color:#9ea6b1;
   }
   .field span{
-    font-size:14px;
+    font-size:12px;
     line-height:18px;
     color:#b3bac3;
   }
@@ -677,7 +780,7 @@
     line-height:12px;
   }
   .date-part span{
-    font-size:14px;
+    font-size:12px;
     color:#b0b7c0;
   }
   .arrow-text{
@@ -710,14 +813,14 @@
   }
   .quick span{
     display:block;
-    font-size:14px;
+    font-size:12px;
     line-height:16px;
   }
   .more-filter{
     border:0;
     background:transparent;
     color:var(--blue);
-    font-size:14px;
+    font-size:12px;
   }
   .table-panel{
     margin-top:20px;
@@ -735,7 +838,7 @@
     margin-bottom:17px;
   }
   .table-title{
-    font-size:16px;
+    font-size:14px;
     font-weight:600;
     color:#222831;
   }
@@ -757,7 +860,7 @@
     background:#fff;
     color:#2f3742;
     padding:0 15px;
-    font-size:14px;
+    font-size:12px;
     transition:background-color .16s ease,border-color .16s ease;
   }
   .ghost-btn:hover{background:#f7f9fc;border-color:#cfd6df}
@@ -789,7 +892,7 @@
     background:#eaf3ff;
     color:#2d333c;
     font-weight:600;
-    font-size:14px;
+    font-size:12px;
     text-align:left;
     padding:0 18px;
     white-space:nowrap;
@@ -799,7 +902,7 @@
     border-bottom:1px solid #edf0f4;
     color:#2f3640;
     padding:0 18px;
-    font-size:14px;
+    font-size:12px;
     vertical-align:middle;
     white-space:nowrap;
     overflow:hidden;
@@ -833,7 +936,6 @@
     .workspace.menu-collapsed{grid-template-columns:72px minmax(900px,1fr)}
     .workbench{padding:18px;min-width:900px}
     .flyout{width:238px}
-    .flyout-third{width:260px}
   }
 </style>
 </head>
@@ -895,28 +997,16 @@
       <div class="side-head">
         <strong id="sideCurrent">质量运营</strong>
         <button class="collapse-toggle" id="collapseToggle" type="button" aria-label="收起菜单" aria-expanded="true">
-          <svg class="collapse-mark"><use href="#i-chevron"></use></svg>
+          <span class="collapse-icon" aria-hidden="true"></span>
         </button>
       </div>
       <ul class="cascade-menu" id="cascadeMenu" aria-label="质量运营菜单"></ul>
-      <div class="side-bottom">
-        <span class="favorite-icon"><svg class="icon" style="width:13px;height:13px"><use href="#i-star"></use></svg></span>
-        <span>常用菜单</span>
-        <svg class="icon" style="margin-left:auto;width:16px;height:16px"><use href="#i-chevron"></use></svg>
-      </div>
     </aside>
 
     <main class="main">
       <div class="tabs" aria-label="已打开页面">
         <div class="tab tab-home">首页</div>
-        <div class="tab active"><span id="activeTabTitle">生产问题改善</span><svg class="tab-close"><use href="#i-close"></use></svg></div>
-        <div class="tab">供应商文件设置 <svg class="tab-close"><use href="#i-close"></use></svg></div>
-        <div class="tab">ID文件管理 <svg class="tab-close"><use href="#i-close"></use></svg></div>
-        <div class="tab">新品文件管理 <svg class="tab-close"><use href="#i-close"></use></svg></div>
-        <div class="tab">采购订单文件管理 <svg class="tab-close"><use href="#i-close"></use></svg></div>
-        <div class="tab">质量BOM <svg class="tab-close"><use href="#i-close"></use></svg></div>
-        <div class="tab">检验方案 <svg class="tab-close"><use href="#i-close"></use></svg></div>
-        <div class="tab"><svg class="icon" style="width:16px;height:16px"><use href="#i-briefcase"></use></svg></div>
+        <div class="tab active"><span id="activeTabTitle">生产问题改善</span></div>
       </div>
 
       <section class="workbench">
@@ -1173,7 +1263,7 @@
       icon:"briefcase",
       active:true,
       children:[
-        {title:"3万美无订单中心"},
+        {title:"3w美元订单中心"},
         {title:"产品质量",children:["产品开发质量管理"]},
         {title:"测试中心",children:["测试工单","失效分析"]},
         {title:"供应商质量",children:["供应商目录","采购订单列表","供应商出货报告","新品文件管理","提案改善管理","供应商标准三率稽核","供应商标准三率稽核问题","供应商生产流程稽核","供应商生产流程稽核问题","OBA检验单","OBA问题改善","OBA改善任务（旧）","不良品评审","不良品处理（旧）","来料问题改善"]},
@@ -1213,15 +1303,26 @@
     database:"#i-database",
     chart:"#i-chart"
   };
+  const terminalIconSymbols = ["#i-briefcase", "#i-calendar", "#i-chart", "#i-database", "#i-settings", "#i-home", "#i-star", "#i-export"];
 
   const menuRoot = document.querySelector("#cascadeMenu");
   const workspaceShell = document.querySelector("#workspaceShell");
+  const sidebar = document.querySelector(".sidebar");
   const collapseToggle = document.querySelector("#collapseToggle");
   const activeTabTitle = document.querySelector("#activeTabTitle");
   const tableTitle = document.querySelector("#tableTitle");
 
   function svgIcon(symbol, extraClass = ""){
     return `<svg class="icon ${extraClass}"><use href="${symbol}"></use></svg>`;
+  }
+
+  function terminalIcon(index){
+    const tone = index % 3 === 1 ? "teal" : "";
+    return `<span class="mega-item-icon ${tone}">${svgIcon(terminalIconSymbols[index % terminalIconSymbols.length])}</span>`;
+  }
+
+  function getTerminalItems(second){
+    return Array.isArray(second.children) && second.children.length ? second.children : [second.title];
   }
 
   function chooseTitle(label){
@@ -1233,11 +1334,9 @@
   }
 
   function setActive(button){
-    document.querySelectorAll(".root-item,.level2-item").forEach(item=>item.classList.remove("active"));
+    document.querySelectorAll(".root-item").forEach(item=>item.classList.remove("active"));
     const rootItem = button.closest(".root-item");
-    const secondItem = button.closest(".level2-item");
     if(rootItem) rootItem.classList.add("active");
-    if(secondItem) secondItem.classList.add("active");
     const root = button.dataset.root || "质量运营";
     const second = button.dataset.second || "";
     const third = button.dataset.third || "";
@@ -1247,7 +1346,7 @@
   }
 
   function renderMenu(){
-    menuRoot.innerHTML = menuData.map(group => {
+    menuRoot.innerHTML = menuData.map((group, groupIndex) => {
       if(group.home){
         return `
           <li class="root-item">
@@ -1260,31 +1359,39 @@
           </li>
         `;
       }
-      const children = group.children.map(second => {
-        const hasChildren = Array.isArray(second.children) && second.children.length > 0;
-        const needsTwoColumns = hasChildren && second.children.length > 8;
-        const thirdPanel = hasChildren ? `
-          <div class="flyout flyout-third ${needsTwoColumns ? "two-column" : ""}" role="menu">
-            <div class="flyout-head"><span>${second.title}</span></div>
-            <ul class="flyout-list ${needsTwoColumns ? "two-column" : ""}">
-              ${second.children.map(third => `
-                <li>
-                  <button class="flyout-trigger leaf menu-action" data-root="${group.title}" data-second="${second.title}" data-third="${third}">
-                    <span>${third}</span><span class="leaf-dot"></span>
+      const categories = group.children.map((second, secondIndex) => {
+        const sectionId = `section-${groupIndex}-${secondIndex}`;
+        return `
+          <button class="mega-cat" type="button" data-filter="${sectionId}">
+            <span>${second.title}</span>
+            ${svgIcon("#i-chevron")}
+          </button>
+        `;
+      }).join("");
+      const contentChildren = group.children
+        .map((second, secondIndex) => ({second, secondIndex, terminalCount:getTerminalItems(second).length}))
+        .sort((a, b) => {
+          const aLong = a.terminalCount > 8 ? 1 : 0;
+          const bLong = b.terminalCount > 8 ? 1 : 0;
+          return aLong - bLong || a.secondIndex - b.secondIndex;
+        });
+      const sections = contentChildren.map(({second, secondIndex}) => {
+        const sectionId = `section-${groupIndex}-${secondIndex}`;
+        const terminals = getTerminalItems(second);
+        return `
+          <section class="mega-section" data-section="${sectionId}">
+            <h3 class="mega-section-title">${second.title}</h3>
+            <ul class="mega-items ${terminals.length > 8 ? "long" : ""}">
+              ${terminals.map((item, itemIndex) => `
+                <li class="mega-item">
+                  <button class="mega-item-btn menu-action" data-root="${group.title}" data-second="${second.title}" data-third="${item}">
+                    ${terminalIcon(secondIndex + itemIndex)}
+                    <span>${item}</span>
                   </button>
                 </li>
               `).join("")}
             </ul>
-          </div>
-        ` : "";
-        return `
-          <li class="level2-item">
-            <button class="flyout-trigger ${hasChildren ? "menu-action" : "leaf menu-action"}" data-root="${group.title}" data-second="${second.title}">
-              <span>${second.title}</span>
-              ${hasChildren ? svgIcon("#i-chevron") : `<span class="leaf-dot"></span>`}
-            </button>
-            ${thirdPanel}
-          </li>
+          </section>
         `;
       }).join("");
       return `
@@ -1296,8 +1403,22 @@
             </span>
           </button>
           <div class="flyout" role="menu">
-            <div class="flyout-head"><span>${group.title}</span></div>
-            <ul class="flyout-list">${children}</ul>
+            <div class="flyout-head">
+              <span class="flyout-head-title">
+                ${svgIcon(iconSymbol[group.icon])}
+                <span>${group.title}</span>
+              </span>
+            </div>
+            <div class="mega-panel">
+              <div class="mega-cats" aria-label="${group.title} 二级分类">
+                <button class="mega-cat active" type="button" data-filter="all">
+                  <span>全部</span>
+                  ${svgIcon("#i-chevron")}
+                </button>
+                ${categories}
+              </div>
+              <div class="mega-content">${sections}</div>
+            </div>
           </div>
         </li>
       `;
@@ -1306,14 +1427,43 @@
     menuRoot.querySelectorAll(".menu-action").forEach(button => {
       button.addEventListener("click", () => setActive(button));
     });
+    menuRoot.querySelectorAll(".mega-panel").forEach(panel => {
+      panel.addEventListener("mouseleave", () => setMegaFilter(panel, "all"));
+    });
+    menuRoot.querySelectorAll(".mega-cat").forEach(button => {
+      const panel = button.closest(".mega-panel");
+      const filter = button.dataset.filter;
+      button.addEventListener("mouseenter", () => setMegaFilter(panel, filter));
+      button.addEventListener("focus", () => setMegaFilter(panel, filter));
+      button.addEventListener("click", () => setMegaFilter(panel, filter));
+    });
+  }
+
+  function setMegaFilter(panel, filter){
+    const showAll = filter === "all";
+    panel.classList.toggle("is-filtered", !showAll);
+    panel.querySelectorAll(".mega-cat").forEach(button => {
+      button.classList.toggle("active", button.dataset.filter === filter);
+    });
+    panel.querySelectorAll(".mega-section").forEach(section => {
+      section.classList.toggle("active", !showAll && section.dataset.section === filter);
+    });
   }
 
   renderMenu();
 
   collapseToggle.addEventListener("click", () => {
     const collapsed = workspaceShell.classList.toggle("menu-collapsed");
+    workspaceShell.classList.remove("menu-hover-ready");
     collapseToggle.setAttribute("aria-expanded", String(!collapsed));
     collapseToggle.setAttribute("aria-label", collapsed ? "展开菜单" : "收起菜单");
+    collapseToggle.blur();
+  });
+
+  sidebar.addEventListener("mouseleave", () => {
+    if(workspaceShell.classList.contains("menu-collapsed")){
+      workspaceShell.classList.add("menu-hover-ready");
+    }
   });
 </script>
 </body>
