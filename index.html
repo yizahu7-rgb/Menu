@@ -5,1600 +5,1828 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FS 制造运营管理平台 · 质量运营三级菜单</title>
 <style>
-  *{box-sizing:border-box}
-  :root{
-    --top:#1f242b;
-    --top-2:#181d23;
-    --top-text:#e8edf4;
-    --top-muted:#9ba5b2;
-    --blue:#2386f7;
-    --blue-2:#1476e8;
-    --blue-soft:#edf5ff;
-    --canvas:#eff3f8;
-    --surface:#ffffff;
-    --surface-2:#f8fafc;
-    --surface-3:#f2f5f9;
-    --line:#e5e9ef;
-    --line-2:#d8dde6;
-    --text:#242a31;
-    --text-2:#4d5866;
-    --text-3:#7b8491;
-    --text-4:#a4acb7;
-    --side-bg:#ffffff;
-    --side-line:#eeeeee;
-    --side-text:#2f2f2f;
-    --side-muted:#5f6368;
-    --side-hover:#F3F6FB;
-    --side-active:#E9ECF0;
-    --red:#f54a4f;
-    --shadow:0 14px 36px rgba(27,38,56,.13);
-    --shadow-soft:0 8px 24px rgba(26,39,59,.08);
-    --font:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-  }
-  html,body{
-    margin:0;
-    min-width:1440px;
-    height:1080px;
-    min-height:1080px;
-    font-family:var(--font);
-    color:var(--text);
-    background:var(--canvas);
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  body{font-size:12px}
-  button,input{font:inherit}
-  button{cursor:pointer}
-  svg{display:block}
-  .icon{
-    width:18px;
-    height:18px;
-    stroke:currentColor;
-    stroke-width:2;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    fill:none;
-    flex:none;
-  }
-  .tab-close{
-    stroke:currentColor;
-    stroke-width:2;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    fill:none;
-  }
-  .app{
-    height:1080px;
-    min-height:1080px;
-    display:grid;
-    grid-template-rows:60px minmax(0,1fr);
-  }
-  .topbar{
-    height:60px;
-    background:var(--top);
-    color:var(--top-text);
-    display:flex;
-    align-items:center;
-    padding:0 27px;
-    gap:24px;
-    box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
-    position:relative;
-    z-index:40;
-  }
-  .brand{
-    height:60px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    flex:none;
-  }
-  .fs-mark{
-    width:30px;
-    height:30px;
-    border-radius:50%;
-    background:#fff;
-    color:#1f242b;
-    display:grid;
-    place-items:center;
-    font-weight:900;
-    font-size:12px;
-    letter-spacing:-.07em;
-  }
-  .brand-text{
-    font-size:14px;
-    font-weight:600;
-    color:#d5dbe3;
-    white-space:nowrap;
-  }
-  .app-switch{
-    width:25px;
-    height:25px;
-    display:grid;
-    grid-template-columns:repeat(2,7px);
-    grid-auto-rows:7px;
-    gap:4px;
-    place-content:center;
-    color:#fff;
-    opacity:.95;
-  }
-  .app-switch span{
-    width:7px;
-    height:7px;
-    border:2px solid currentColor;
-    border-radius:2px;
-  }
-  .app-switch span:nth-child(1){color:#f6c24a}
-  .app-switch span:nth-child(2){color:#35a7ff}
-  .app-switch span:nth-child(3){color:#47cf9a}
-  .app-switch span:nth-child(4){color:#ef5c58}
-  .top-divider{
-    width:1px;
-    height:24px;
-    background:rgba(255,255,255,.15);
-  }
-  .top-nav{
-    display:flex;
-    align-items:center;
-    gap:24px;
-    height:60px;
-    min-width:0;
-    flex:1;
-  }
-  .top-link{
-    height:60px;
-    display:flex;
-    align-items:center;
-    color:#cbd3dd;
-    text-decoration:none;
-    font-weight:600;
-    font-size:14px;
-    white-space:nowrap;
-    position:relative;
-  }
-  .top-link.active{color:#fff}
-  .top-actions{
-    display:flex;
-    align-items:center;
-    gap:17px;
-    flex:none;
-  }
-  .global-search{
-    width:380px;
-    height:38px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:0 16px;
-    color:#7f8792;
-    background:#1b2027;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:19px;
-  }
-  .global-search input{
-    width:100%;
-    border:0;
-    outline:0;
-    background:transparent;
-    color:#d8dde5;
-    font-size:12px;
-  }
-  .global-search input::placeholder{color:#808893}
-  .top-icon{
-    width:22px;
-    height:22px;
-    color:#dce3ec;
-    display:grid;
-    place-items:center;
-  }
-  .profile{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    color:#fff;
-    font-weight:700;
-    white-space:nowrap;
-  }
-  .avatar{
-    width:28px;
-    height:28px;
-    border-radius:50%;
-    background:
-      radial-gradient(circle at 62% 30%, #7788ff 0 18%, transparent 19%),
-      linear-gradient(135deg,#202738,#533e9a);
-    border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 0 0 2px rgba(0,0,0,.15);
-  }
-  .workspace{
-    min-height:0;
-    display:grid;
-    grid-template-columns:228px minmax(0,1fr);
-    overflow:visible;
-    transition:grid-template-columns .22s ease;
-  }
-  .workspace.menu-collapsed{
-    grid-template-columns:72px minmax(0,1fr);
-  }
-  .sidebar{
-    position:relative;
-    z-index:30;
-    min-height:0;
-    width:228px;
-    overflow:visible;
-    background:var(--side-bg);
-    border-right:1px solid var(--side-line);
-    display:flex;
-    flex-direction:column;
-    transition:width .22s ease,box-shadow .22s ease;
-  }
-  .side-head{
-    height:50px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 25px 0 27px;
-    color:var(--side-muted);
-    border-bottom:1px solid var(--side-line);
-  }
-  .side-head strong{
-    font-size:12px;
-    font-weight:500;
-  }
-  .collapse-toggle{
-    width:28px;
-    height:28px;
-    border:0;
-    border-radius:3px;
-    background:transparent;
-    color:var(--side-muted);
-    display:grid;
-    place-items:center;
-    padding:0;
-    transition:background-color .16s ease,color .16s ease,transform .16s ease;
-  }
-  .collapse-toggle:hover{
-    background:var(--side-hover);
-    color:var(--side-text);
-  }
-  .collapse-icon{
-    position:relative;
-    width:16px;
-    height:16px;
-    box-sizing:border-box;
-    border:1.6px solid currentColor;
-    border-radius:5px;
-    color:currentColor;
-    transition:color .16s ease,transform .18s ease;
-  }
-  .collapse-icon::before{
-    content:"";
-    position:absolute;
-    top:3px;
-    bottom:3px;
-    left:4px;
-    width:1.6px;
-    border-radius:2px;
-    background:currentColor;
-    transition:left .18s ease;
-  }
-  .collapse-toggle:hover .collapse-icon{
-    color:currentColor;
-  }
-  .cascade-menu{
-    list-style:none;
-    margin:18px 0 0;
-    padding:0 0 12px;
-    display:grid;
-    gap:2px;
-  }
-  .root-item{
-    position:static;
-    list-style:none;
-    padding:0 14px;
-  }
-  .root-trigger,
-  .flyout-trigger{
-    width:100%;
-    border:0;
-    background:transparent;
-    color:inherit;
-    text-align:left;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    transition:background-color .16s ease,color .16s ease;
-  }
-  .root-trigger{
-    height:42px;
-    padding:0 13px;
-    border-radius:3px;
-    color:var(--side-text);
-  }
-  .root-trigger-main{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    min-width:0;
-  }
-  .root-trigger .icon{
-    color:currentColor;
-    stroke-width:2;
-  }
-  .root-title{
-    font-size:14px;
-    font-weight:400;
-    white-space:nowrap;
-  }
-  .root-item.active > .root-trigger{
-    color:var(--blue);
-    background:linear-gradient(90deg,#f2f7ff 0%,#e9f3ff 100%);
-  }
-  .root-item:hover > .root-trigger,
-  .root-item:focus-within > .root-trigger{
-    background:var(--side-hover);
-  }
-  .root-item.active:hover > .root-trigger,
-  .root-item.active:focus-within > .root-trigger{
-    color:var(--blue);
-    background:linear-gradient(90deg,#f2f7ff 0%,#e9f3ff 100%);
-  }
-  .root-item:hover > .root-trigger .icon,
-  .root-item:focus-within > .root-trigger .icon,
-  .root-item.active > .root-trigger .icon{color:currentColor}
-  .flyout{
-    position:absolute;
-    left:228px;
-    top:0;
-    bottom:0;
-    width:928px;
-    height:auto;
-    max-height:none;
-    overflow:hidden;
-    background:#fff;
-    border-radius:3px;
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translateY(-4px);
-    transition:opacity .16s ease,transform .16s ease,visibility .16s ease;
-    scrollbar-width:thin;
-    scrollbar-color:#c5ccd6 transparent;
-    z-index:35;
-  }
-  .flyout::-webkit-scrollbar{width:7px}
-  .flyout::-webkit-scrollbar-thumb{
-    background:#c5ccd6;
-    border-radius:8px;
-  }
-  .root-item:hover > .flyout,
-  .root-item:focus-within > .flyout{
-    opacity:1;
-    visibility:visible;
-    pointer-events:auto;
-    transform:translateY(0);
-  }
-  .cascade-menu:has(> .root-item:hover) > .root-item:not(:hover) > .flyout{
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translateY(-4px);
-  }
-  .flyout-head{
-    height:40px;
-    display:flex;
-    align-items:center;
-    padding:0 15px;
-    border-bottom:1px solid #edf0f4;
-    background:#fff;
-    color:#272d35;
-    font-size:14px;
-    font-weight:700;
-    position:sticky;
-    top:0;
-    z-index:2;
-  }
-  .flyout-head-title{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    min-width:0;
-  }
-  .flyout-head-title .icon{
-    width:16px;
-    height:16px;
-    color:currentColor;
-  }
-  .mega-panel{
-    display:grid;
-    grid-template-columns:200px minmax(0,1fr);
-    height:calc(100% - 40px);
-    font-size:14px;
-  }
-  .mega-panel.no-cats{
-    grid-template-columns:minmax(0,1fr);
-  }
-  .mega-cats{
-    border-right:1px solid #edf0f4;
-    background:#fbfcfe;
-    padding:8px 0;
-    overflow:auto;
-  }
-  .mega-cat{
-    width:100%;
-    min-height:40px;
-    border:0;
-    background:transparent;
-    color:#2d333c;
-    text-align:left;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:0 16px 0 22px;
-    color:#2d333c;
-    font-size:14px;
-    line-height:1.35;
-    transition:background-color .16s ease,color .16s ease;
-  }
-  .mega-cat span:first-child{
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-  }
-  .mega-cat:hover{
-    background:var(--side-hover);
-  }
-  .mega-cat.active{
-    color:var(--blue);
-    background:var(--blue-soft);
-  }
-  .mega-cat .icon{
-    width:13px;
-    height:13px;
-    color:currentColor;
-  }
-  .mega-content{
-    padding:18px 22px 22px 22px;
-    overflow:auto;
-    display:grid;
-    grid-template-columns:repeat(3,280px);
-    align-content:start;
-    gap:22px 28px;
-  }
-  .mega-panel.is-filtered .mega-content{
-    grid-template-columns:minmax(0,1fr);
-  }
-  .mega-panel.is-filtered .mega-section{
-    display:none;
-  }
-  .mega-panel.is-filtered .mega-section.active{
-    display:block;
-  }
-  .mega-section{
-    min-width:0;
-  }
-  .mega-subsection + .mega-subsection{
-    margin-top:18px;
-  }
-  .mega-section-title{
-    margin:0 0 10px;
-    padding:0;
-    color:#222831;
-    font-size:14px;
-    font-weight:700;
-    line-height:1.35;
-  }
-  .mega-items{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:grid;
-    gap:3px;
-  }
-  .mega-panel.is-filtered .mega-items.long{
-    grid-template-columns:repeat(2,minmax(220px,1fr));
-    gap:6px 18px;
-  }
-  .mega-item{
-    min-width:0;
-  }
-  .mega-item-btn{
-    position:relative;
-    width:100%;
-    min-height:38px;
-    border:0;
-    border-radius:3px;
-    background:transparent;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:0;
-    color:#4a5360;
-    text-align:left;
-    font-size:14px;
-    transition:color .16s ease;
-    z-index:0;
-  }
-  .mega-item-btn:hover,
-  .mega-item-btn:focus-visible{
-    outline:none;
-  }
-  .mega-item-btn::before{
-    content:"";
-    position:absolute;
-    left:-8px;
-    right:0;
-    top:0;
-    bottom:0;
-    border-radius:3px;
-    background:var(--side-hover);
-    opacity:0;
-    transition:opacity .16s ease;
-    z-index:-1;
-  }
-  .mega-item-btn:hover::before,
-  .mega-item-btn:focus-visible::before{
-    opacity:1;
-  }
-  .mega-item-btn span:last-child{
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-  }
-  .mega-item-icon{
-    width:26px;
-    height:26px;
-    border-radius:7px;
-    display:grid;
-    place-items:center;
-    color:#fff;
-    flex:none;
-    background:linear-gradient(180deg,#ffc24c 0%,#ffad20 100%);
-    box-shadow:0 8px 18px rgba(255,174,49,.18);
-  }
-  .mega-item-icon.teal{
-    background:linear-gradient(180deg,#39d3d0 0%,#16b9bd 100%);
-    box-shadow:0 8px 18px rgba(22,185,189,.18);
-  }
-  .mega-item-icon .icon{
-    width:15px;
-    height:15px;
-    color:#fff;
-    stroke-width:2.25;
-  }
-  .app.quality2-mode .flyout{
-    left:228px;
-    right:auto;
-    bottom:auto;
-    width:calc(100vw - 228px);
-    height:auto;
-    min-height:0;
-    overflow:visible;
-  }
-  .app.quality2-mode .flyout-head{
-    height:44px;
-    padding:0 max(24px,calc((100vw - 228px - 1008px) / 2));
-  }
-  .app.quality2-mode .mega-panel{
-    height:auto;
-  }
-  .app.quality2-mode .mega-panel.no-cats{
-    display:block;
-  }
-  .app.quality2-mode .mega-content{
-    width:100%;
-    padding:18px max(24px,calc((100vw - 228px - 1008px) / 2)) 30px;
-    overflow:visible;
-    grid-template-columns:minmax(0,1008px);
-    justify-content:center;
-    align-content:start;
-    gap:42px;
-  }
-  .app.quality2-mode .mega-section{
-    width:1008px;
-  }
-  .app.quality2-mode .mega-panel.is-filtered .mega-content{
-    grid-template-columns:minmax(0,1008px);
-  }
-  .app.quality2-mode .mega-section-title{
-    margin-bottom:18px;
-  }
-  .app.quality2-mode .mega-items{
-    grid-template-columns:repeat(4,228px);
-    gap:18px 32px;
-  }
-  .app.quality2-mode .mega-item-btn{
-    min-height:36px;
-    gap:10px;
-    font-size:14px;
-  }
-  .app.quality2-mode .mega-item-btn::before{
-    left:-8px;
-    right:-8px;
-  }
-  .workspace.menu-collapsed .side-head{
-    justify-content:center;
-    padding:0;
-  }
-  .workspace.menu-collapsed .sidebar{
-    width:72px;
-  }
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover{
-    width:228px;
-    box-shadow:8px 0 22px rgba(20,34,54,.08);
-  }
-  .workspace.menu-collapsed .side-head strong,
-  .workspace.menu-collapsed .root-title{
-    display:none;
-  }
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .side-head{
-    justify-content:space-between;
-    padding:0 25px 0 27px;
-  }
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .side-head strong,
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-title{
-    display:inline-flex;
-  }
-  .workspace.menu-collapsed .collapse-icon::before{
-    left:8px;
-  }
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .collapse-icon::before{
-    left:4px;
-  }
-  .workspace.menu-collapsed .cascade-menu{
-    margin-top:18px;
-  }
-  .workspace.menu-collapsed .root-item{
-    padding:0 10px;
-  }
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-item{
-    padding:0 14px;
-  }
-  .workspace.menu-collapsed .root-trigger{
-    justify-content:center;
-    padding:0;
-  }
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-trigger{
-    justify-content:space-between;
-    padding:0 13px;
-  }
-  .workspace.menu-collapsed .root-trigger-main{
-    justify-content:center;
-    gap:0;
-  }
-  .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-trigger-main{
-    justify-content:flex-start;
-    gap:13px;
-  }
-  .workspace.menu-collapsed .flyout{
-    left:228px;
-  }
-  .main{
-    position:relative;
-    z-index:1;
-    min-width:0;
-    min-height:0;
-    background:var(--canvas);
-    overflow:auto;
-  }
-  .main::before{
-    content:"";
-    position:fixed;
-    left:228px;
-    right:0;
-    top:60px;
-    bottom:0;
-    background:#000;
-    opacity:0;
-    pointer-events:none;
-    z-index:20;
-    transition:opacity .16s ease;
-  }
-  .workspace.menu-collapsed .main::before{
-    left:72px;
-  }
-  .workspace.menu-collapsed.menu-hover-ready:has(.sidebar:hover) .main::before,
-  .workspace:has(.root-item:hover > .flyout) .main::before,
-  .workspace:has(.root-item:focus-within > .flyout) .main::before{
-    left:228px;
-  }
-  .workspace:has(.root-item:hover > .flyout) .main::before,
-  .workspace:has(.root-item:focus-within > .flyout) .main::before{
-    opacity:.4;
-  }
-  .tabs{
-    height:35px;
-    background:var(--side-bg);
-    border-bottom:1px solid var(--line);
-    display:flex;
-    align-items:center;
-    overflow:hidden;
-    color:#8d949e;
-  }
-  .tab{
-    height:35px;
-    padding:0 17px;
-    border-right:1px solid #edf0f4;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    flex:none;
-    font-size:12px;
-  }
-  .tab.active{
-    background:#f4f7fb;
-    color:#303740;
-    font-weight:600;
-    position:relative;
-  }
-  .tab.active::before{
-    content:"";
-    position:absolute;
-    left:0;
-    right:0;
-    top:0;
-    height:2px;
-    background:var(--blue);
-  }
-  .tab-close{
-    width:14px;
-    height:14px;
-    color:#9aa2ad;
-  }
-  .tab-home{
-    padding-left:38px;
-    color:#838b96;
-  }
-  .workbench{
-    min-width:1500px;
-    padding:28px 28px 44px;
-  }
-  .filter-panel{
-    height:197px;
-    background:#fff;
-    border-radius:4px;
-    padding:24px 27px;
-    box-shadow:0 1px 0 rgba(17,29,48,.02);
-  }
-  .status-tabs{
-    height:31px;
-    display:flex;
-    align-items:flex-start;
-    gap:34px;
-    border-bottom:1px solid #edf0f4;
-  }
-  .status-tab{
-    position:relative;
-    height:31px;
-    border:0;
-    background:transparent;
-    color:#242a31;
-    padding:0 0 10px;
-    font-size:14px;
-  }
-  .status-tab.active{
-    color:var(--blue);
-    font-weight:700;
-  }
-  .status-tab.active::after{
-    content:"";
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:-1px;
-    height:3px;
-    background:var(--blue);
-    border-radius:3px 3px 0 0;
-  }
-  .badge{
-    min-width:30px;
-    height:20px;
-    padding:0 8px;
-    border-radius:10px;
-    display:inline-grid;
-    place-items:center;
-    margin-left:5px;
-    background:var(--red);
-    color:#fff;
-    font-size:12px;
-    font-weight:700;
-    vertical-align:1px;
-  }
-  .filter-grid{
-    margin-top:18px;
-    display:grid;
-    grid-template-columns:185px 185px 185px 185px 185px 185px 260px;
-    gap:17px 14px;
-    align-items:start;
-  }
-  .field{
-    height:37px;
-    border:1px solid #d9dde4;
-    background:#fff;
-    color:#a0a7b0;
-    padding:5px 11px;
-    display:grid;
-    grid-template-rows:12px 18px;
-    border-radius:2px;
-    position:relative;
-  }
-  .field.wide{width:280px}
-  .field label{
-    font-size:12px;
-    line-height:12px;
-    color:#9ea6b1;
-  }
-  .field span{
-    font-size:12px;
-    line-height:18px;
-    color:#b3bac3;
-  }
-  .field .icon{
-    position:absolute;
-    right:10px;
-    top:10px;
-    width:16px;
-    height:16px;
-    color:#b7bec8;
-  }
-  .date-field{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    height:37px;
-    border:1px solid #d9dde4;
-    border-radius:2px;
-    padding:0 10px;
-    color:#a5acb5;
-  }
-  .date-part{
-    min-width:86px;
-    display:grid;
-    gap:1px;
-  }
-  .date-part label{
-    font-size:12px;
-    line-height:12px;
-  }
-  .date-part span{
-    font-size:12px;
-    color:#b0b7c0;
-  }
-  .arrow-text{
-    color:#a7aeb8;
-    margin-top:14px;
-  }
-  .quick-row{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    margin-top:19px;
-  }
-  .quick{
-    width:280px;
-    height:38px;
-    border:1px solid #d9dde4;
-    border-radius:2px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 11px;
-    color:#b0b7c0;
-  }
-  .quick strong{
-    display:block;
-    color:#9ca4af;
-    font-size:12px;
-    font-weight:400;
-    line-height:13px;
-  }
-  .quick span{
-    display:block;
-    font-size:12px;
-    line-height:16px;
-  }
-  .more-filter{
-    border:0;
-    background:transparent;
-    color:var(--blue);
-    font-size:12px;
-  }
-  .table-panel{
-    margin-top:20px;
-    background:#fff;
-    border-radius:4px;
-    padding:27px 27px 0;
-    min-height:820px;
-    overflow:hidden;
-  }
-  .table-toolbar{
-    height:38px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:17px;
-  }
-  .table-title{
-    font-size:14px;
-    font-weight:600;
-    color:#222831;
-  }
-  .toolbar-actions{
-    display:flex;
-    align-items:center;
-    gap:14px;
-  }
-  .ghost-btn,
-  .primary-btn,
-  .small-icon-btn{
-    height:36px;
-    border-radius:2px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:7px;
-    border:1px solid #dce1e8;
-    background:#fff;
-    color:#2f3742;
-    padding:0 15px;
-    font-size:12px;
-    transition:background-color .16s ease,border-color .16s ease;
-  }
-  .ghost-btn:hover{background:#f7f9fc;border-color:#cfd6df}
-  .primary-btn{
-    border-color:var(--blue);
-    background:var(--blue);
-    color:#fff;
-    min-width:92px;
-  }
-  .primary-btn:hover{background:var(--blue-2)}
-  .small-icon-btn{
-    width:31px;
-    padding:0;
-    border-color:transparent;
-  }
-  .table-scroll{
-    overflow:auto;
-    border-top:1px solid #eef1f5;
-    max-height:760px;
-  }
-  table{
-    border-collapse:collapse;
-    width:100%;
-    min-width:1880px;
-    table-layout:fixed;
-  }
-  th{
-    height:58px;
-    background:#eaf3ff;
-    color:#2d333c;
-    font-weight:600;
-    font-size:12px;
-    text-align:left;
-    padding:0 18px;
-    white-space:nowrap;
-  }
-  td{
-    height:78px;
-    border-bottom:1px solid #edf0f4;
-    color:#2f3640;
-    padding:0 18px;
-    font-size:12px;
-    vertical-align:middle;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  tr:hover td{background:#fbfdff}
-  .link{
-    color:#1685ff;
-    font-weight:500;
-    white-space:normal;
-    line-height:20px;
-  }
-  .muted{color:#707987}
-  .thin{font-weight:400;color:#5e6673}
-  .col-code{width:132px}
-  .col-mo{width:142px}
-  .col-type{width:128px}
-  .col-proc{width:132px}
-  .col-order{width:142px}
-  .col-id{width:116px}
-  .col-model{width:134px}
-  .col-sup{width:126px}
-  .col-small{width:126px}
-  .col-desc{width:190px}
-  .col-tail{width:130px}
-  @media (max-width:900px){
-    html,body{min-width:0}
-    .topbar{gap:12px;padding:0 14px}
-    .brand-text,.top-nav,.top-divider,.global-search{display:none}
-    .workspace{grid-template-columns:220px minmax(900px,1fr)}
-    .workspace.menu-collapsed{grid-template-columns:72px minmax(900px,1fr)}
-    .workbench{padding:18px;min-width:900px}
-    .flyout{width:238px}
-  }
+ *{box-sizing:border-box}
+ :root{
+ --top:#1f242b;
+ --top-2:#181d23;
+ --top-text:#e8edf4;
+ --top-muted:#9ba5b2;
+ --blue:#2386f7;
+ --blue-2:#1476e8;
+ --blue-soft:#edf5ff;
+ --canvas:#eff3f8;
+ --surface:#ffffff;
+ --surface-2:#f8fafc;
+ --surface-3:#f2f5f9;
+ --line:#e5e9ef;
+ --line-2:#d8dde6;
+ --text:#242a31;
+ --text-2:#4d5866;
+ --text-3:#7b8491;
+ --text-4:#a4acb7;
+ --side-bg:#ffffff;
+ --side-line:#eeeeee;
+ --side-text:#2f2f2f;
+ --side-muted:#5f6368;
+ --side-hover:#F3F6FB;
+ --side-active:#E9ECF0;
+ --red:#f54a4f;
+ --shadow:0 14px 36px rgba(27,38,56,.13);
+ --shadow-soft:0 8px 24px rgba(26,39,59,.08);
+ --font:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+ }
+ html,body{
+ margin:0;
+ min-width:1440px;
+ height:1080px;
+ min-height:1080px;
+ font-family:var(--font);
+ color:var(--text);
+ background:var(--canvas);
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+ }
+ body{font-size:12px}
+ button,input{font:inherit}
+ button{cursor:pointer}
+ svg{display:block}
+ .icon{
+ width:18px;
+ height:18px;
+ stroke:currentColor;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ fill:none;
+ flex:none;
+ }
+ .tab-close{
+ stroke:currentColor;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ fill:none;
+ }
+ .app{
+ height:1080px;
+ min-height:1080px;
+ display:grid;
+ grid-template-rows:60px minmax(0,1fr);
+ }
+ .topbar{
+ height:60px;
+ background:var(--top);
+ color:var(--top-text);
+ display:flex;
+ align-items:center;
+ padding:0 27px;
+ gap:24px;
+ box-shadow:0 1px 0 rgba(255,255,255,.04) inset;
+ position:relative;
+ z-index:40;
+ }
+ .brand{
+ height:60px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex:none;
+ }
+ .fs-mark{
+ width:30px;
+ height:30px;
+ border-radius:50%;
+ background:#fff;
+ color:#1f242b;
+ display:grid;
+ place-items:center;
+ font-weight:900;
+ font-size:12px;
+ letter-spacing:-.07em;
+ }
+ .brand-text{
+ font-size:14px;
+ font-weight:600;
+ color:#d5dbe3;
+ white-space:nowrap;
+ }
+ .app-switch{
+ width:25px;
+ height:25px;
+ display:grid;
+ grid-template-columns:repeat(2,7px);
+ grid-auto-rows:7px;
+ gap:4px;
+ place-content:center;
+ color:#fff;
+ opacity:.95;
+ }
+ .app-switch span{
+ width:7px;
+ height:7px;
+ border:2px solid currentColor;
+ border-radius:2px;
+ }
+ .app-switch span:nth-child(1){color:#f6c24a}
+ .app-switch span:nth-child(2){color:#35a7ff}
+ .app-switch span:nth-child(3){color:#47cf9a}
+ .app-switch span:nth-child(4){color:#ef5c58}
+ .top-divider{
+ width:1px;
+ height:24px;
+ background:rgba(255,255,255,.15);
+ }
+ .top-nav{
+ display:flex;
+ align-items:center;
+ gap:24px;
+ height:60px;
+ min-width:0;
+ flex:1;
+ }
+ .top-link{
+ height:60px;
+ display:flex;
+ align-items:center;
+ color:#cbd3dd;
+ text-decoration:none;
+ font-weight:600;
+ font-size:14px;
+ white-space:nowrap;
+ position:relative;
+ }
+ .top-link.active{color:#fff}
+ .top-actions{
+ display:flex;
+ align-items:center;
+ gap:17px;
+ flex:none;
+ }
+ .global-search{
+ width:380px;
+ height:38px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:0 16px;
+ color:#7f8792;
+ background:#1b2027;
+ border:1px solid rgba(255,255,255,.08);
+ border-radius:19px;
+ }
+ .global-search input{
+ width:100%;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:#d8dde5;
+ font-size:12px;
+ }
+ .global-search input::placeholder{color:#808893}
+ .top-icon{
+ width:22px;
+ height:22px;
+ color:#dce3ec;
+ display:grid;
+ place-items:center;
+ }
+ .profile{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ color:#fff;
+ font-weight:700;
+ white-space:nowrap;
+ }
+ .avatar{
+ width:28px;
+ height:28px;
+ border-radius:50%;
+ background:
+ radial-gradient(circle at 62% 30%, #7788ff 0 18%, transparent 19%),
+ linear-gradient(135deg,#202738,#533e9a);
+ border:1px solid rgba(255,255,255,.14);
+ box-shadow:0 0 0 2px rgba(0,0,0,.15);
+ }
+ .workspace{
+ min-height:0;
+ display:grid;
+ grid-template-columns:228px minmax(0,1fr);
+ overflow:visible;
+ transition:grid-template-columns .22s ease;
+ }
+ .workspace.menu-collapsed{
+ grid-template-columns:72px minmax(0,1fr);
+ }
+ .sidebar{
+ position:relative;
+ z-index:30;
+ min-height:0;
+ width:228px;
+ overflow:visible;
+ background:var(--side-bg);
+ border-right:1px solid var(--side-line);
+ display:flex;
+ flex-direction:column;
+ transition:width .22s ease,box-shadow .22s ease;
+ }
+ .side-head{
+ height:50px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 25px 0 27px;
+ color:var(--side-muted);
+ border-bottom:1px solid var(--side-line);
+ }
+ .side-head strong{
+ font-size:12px;
+ font-weight:500;
+ }
+ .collapse-toggle{
+ width:28px;
+ height:28px;
+ border:0;
+ border-radius:3px;
+ background:transparent;
+ color:var(--side-muted);
+ display:grid;
+ place-items:center;
+ padding:0;
+ transition:background-color .16s ease,color .16s ease,transform .16s ease;
+ }
+ .collapse-toggle:hover{
+ background:var(--side-hover);
+ color:var(--side-text);
+ }
+ .collapse-icon{
+ position:relative;
+ width:16px;
+ height:16px;
+ box-sizing:border-box;
+ border:1.6px solid currentColor;
+ border-radius:5px;
+ color:currentColor;
+ transition:color .16s ease,transform .18s ease;
+ }
+ .collapse-icon::before{
+ content:"";
+ position:absolute;
+ top:3px;
+ bottom:3px;
+ left:4px;
+ width:1.6px;
+ border-radius:2px;
+ background:currentColor;
+ transition:left .18s ease;
+ }
+ .collapse-toggle:hover .collapse-icon{
+ color:currentColor;
+ }
+ .cascade-menu{
+ list-style:none;
+ margin:18px 0 0;
+ padding:0 0 12px;
+ display:grid;
+ gap:2px;
+ }
+ .root-item{
+ position:static;
+ list-style:none;
+ padding:0 14px;
+ }
+ .root-trigger,
+ .flyout-trigger{
+ width:100%;
+ border:0;
+ background:transparent;
+ color:inherit;
+ text-align:left;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ transition:background-color .16s ease,color .16s ease;
+ }
+ .root-trigger{
+ height:42px;
+ padding:0 13px;
+ border-radius:3px;
+ color:var(--side-text);
+ }
+ .root-trigger-main{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ min-width:0;
+ }
+ .root-trigger .icon{
+ color:currentColor;
+ stroke-width:2;
+ }
+ .root-title{
+ font-size:14px;
+ font-weight:400;
+ white-space:nowrap;
+ }
+ .root-item.active > .root-trigger{
+ color:var(--blue);
+ background:linear-gradient(90deg,#f2f7ff 0%,#e9f3ff 100%);
+ }
+ .root-item:hover > .root-trigger,
+ .root-item:focus-within > .root-trigger{
+ background:var(--side-hover);
+ }
+ .root-item.active:hover > .root-trigger,
+ .root-item.active:focus-within > .root-trigger{
+ color:var(--blue);
+ background:linear-gradient(90deg,#f2f7ff 0%,#e9f3ff 100%);
+ }
+ .root-item:hover > .root-trigger .icon,
+ .root-item:focus-within > .root-trigger .icon,
+ .root-item.active > .root-trigger .icon{color:currentColor}
+ .flyout{
+ position:absolute;
+ left:228px;
+ top:0;
+ bottom:0;
+ width:928px;
+ height:auto;
+ max-height:none;
+ overflow:hidden;
+ background:#fff;
+ border-radius:3px;
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transform:translateY(-4px);
+ transition:opacity .16s ease,transform .16s ease,visibility .16s ease;
+ scrollbar-width:thin;
+ scrollbar-color:#c5ccd6 transparent;
+ z-index:35;
+ }
+ .flyout::-webkit-scrollbar{width:7px}
+ .flyout::-webkit-scrollbar-thumb{
+ background:#c5ccd6;
+ border-radius:8px;
+ }
+ .root-item:hover > .flyout,
+ .root-item:focus-within > .flyout,
+ .root-item.panel-open > .flyout{
+ opacity:1;
+ visibility:visible;
+ pointer-events:auto;
+ transform:translateY(0);
+ }
+ .cascade-menu:has(> .root-item:hover) > .root-item:not(:hover):not(.panel-open) > .flyout{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transform:translateY(-4px);
+ }
+ .root-item.panel-dismissed:hover > .flyout,
+ .root-item.panel-dismissed:focus-within > .flyout,
+ .root-item.panel-dismissed.panel-open > .flyout{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transform:translateY(-4px);
+ }
+ .flyout-head{
+ height:40px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:0 15px;
+ border-bottom:1px solid #edf0f4;
+ background:#fff;
+ color:#272d35;
+ font-size:14px;
+ font-weight:700;
+ position:sticky;
+ top:0;
+ z-index:2;
+ }
+ .flyout-close{
+ width:20px;
+ height:20px;
+ border:0;
+ background:transparent;
+ color:#999999;
+ display:grid;
+ place-items:center;
+ padding:0;
+ flex:none;
+ }
+ .flyout-close .icon{
+ width:20px;
+ height:20px;
+ color:#999999;
+ }
+ .flyout-head-title{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ min-width:0;
+ }
+ .flyout-head-title .icon{
+ width:16px;
+ height:16px;
+ color:currentColor;
+ }
+ .mega-panel{
+ display:grid;
+ grid-template-columns:200px minmax(0,1fr);
+ height:calc(100% - 40px);
+ font-size:14px;
+ }
+ .mega-panel.no-cats{
+ grid-template-columns:minmax(0,1fr);
+ }
+ .mega-cats{
+ border-right:1px solid #edf0f4;
+ background:#fff;
+ padding:8px 0;
+ overflow:auto;
+ }
+ .mega-cat{
+ width:100%;
+ min-height:40px;
+ border:0;
+ background:transparent;
+ color:#2d333c;
+ text-align:left;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:0 16px 0 22px;
+ color:#2d333c;
+ font-size:14px;
+ line-height:1.35;
+ transition:background-color .16s ease,color .16s ease;
+ }
+ .mega-cat span:first-child{
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ }
+ .mega-cat:hover{
+ background:var(--side-hover);
+ }
+ .mega-cat.active{
+ color:var(--blue);
+ background:var(--blue-soft);
+ }
+ .mega-cat .icon{
+ width:13px;
+ height:13px;
+ color:currentColor;
+ }
+ .mega-content{
+ padding:18px 22px 22px 22px;
+ overflow:auto;
+ display:grid;
+ grid-template-columns:repeat(3,280px);
+ align-content:start;
+ gap:22px 28px;
+ }
+ .mega-panel.is-filtered .mega-content{
+ grid-template-columns:minmax(0,1fr);
+ }
+ .mega-panel.is-filtered .mega-section{
+ display:none;
+ }
+ .mega-panel.is-filtered .mega-section.active{
+ display:block;
+ }
+ .mega-section{
+ min-width:0;
+ }
+ .mega-subsection + .mega-subsection{
+ margin-top:18px;
+ }
+ .mega-section-title{
+ margin:0 0 10px;
+ padding:0;
+ color:#222831;
+ font-size:14px;
+ font-weight:700;
+ line-height:1.35;
+ }
+ .mega-items{
+ list-style:none;
+ margin:0;
+ padding:0;
+ display:grid;
+ gap:3px;
+ }
+ .mega-panel.is-filtered .mega-items.long{
+ grid-template-columns:repeat(2,minmax(220px,1fr));
+ gap:6px 18px;
+ }
+ .mega-item{
+ min-width:0;
+ }
+ .mega-item-btn{
+ position:relative;
+ width:100%;
+ min-height:38px;
+ border:0;
+ border-radius:3px;
+ background:transparent;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:0;
+ color:#4a5360;
+ text-align:left;
+ font-size:14px;
+ transition:color .16s ease;
+ z-index:0;
+ }
+ .mega-item-btn:hover,
+ .mega-item-btn:focus-visible{
+ outline:none;
+ }
+ .mega-item-btn::before{
+ content:"";
+ position:absolute;
+ left:-8px;
+ right:0;
+ top:0;
+ bottom:0;
+ border-radius:3px;
+ background:var(--side-hover);
+ opacity:0;
+ transition:opacity .16s ease;
+ z-index:-1;
+ }
+ .mega-item-btn:hover::before,
+ .mega-item-btn:focus-visible::before{
+ opacity:1;
+ }
+ .mega-item-btn span:last-child{
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ }
+ .mega-item-icon{
+ width:26px;
+ height:26px;
+ border-radius:7px;
+ display:grid;
+ place-items:center;
+ color:#fff;
+ flex:none;
+ background:linear-gradient(180deg,#ffc24c 0%,#ffad20 100%);
+ box-shadow:0 8px 18px rgba(255,174,49,.18);
+ }
+ .mega-item-icon.teal{
+ background:linear-gradient(180deg,#39d3d0 0%,#16b9bd 100%);
+ box-shadow:0 8px 18px rgba(22,185,189,.18);
+ }
+ .mega-item-icon .icon{
+ width:15px;
+ height:15px;
+ color:#fff;
+ stroke-width:2.25;
+ }
+ .app.quality2-mode .flyout{
+ left:228px;
+ right:auto;
+ bottom:auto;
+ width:calc(100vw - 228px);
+ height:auto;
+ max-height:100%;
+ min-height:0;
+ overflow:auto;
+ }
+ .app.quality2-mode .flyout-head{
+ height:44px;
+ padding:0 max(24px,calc((100vw - 228px - 1008px) / 2));
+ }
+ .app.quality2-mode .mega-panel{
+ height:auto;
+ }
+ .app.quality2-mode .mega-panel.no-cats{
+ display:block;
+ }
+ .app.quality2-mode .mega-content{
+ width:100%;
+ padding:18px max(24px,calc((100vw - 228px - 1008px) / 2)) 30px;
+ overflow:visible;
+ grid-template-columns:minmax(0,1008px);
+ justify-content:center;
+ align-content:start;
+ gap:42px;
+ }
+ .app.quality2-mode .mega-section{
+ width:1008px;
+ }
+ .app.quality2-mode .mega-panel.is-filtered .mega-content{
+ grid-template-columns:minmax(0,1008px);
+ }
+ .app.quality2-mode .mega-section-title{
+ margin-bottom:18px;
+ }
+ .app.quality2-mode .mega-items{
+ grid-template-columns:repeat(4,228px);
+ gap:18px 32px;
+ }
+ .app.quality2-mode .mega-item-btn{
+ min-height:36px;
+ gap:10px;
+ font-size:14px;
+ }
+ .app.quality2-mode .mega-item-btn::before{
+ left:-8px;
+ right:-8px;
+ }
+ .app.process2-mode .mega-content{
+ gap:21px;
+ }
+ .app.process2-mode .mega-section{
+ padding-bottom:15px;
+ }
+ .app.process2-mode .mega-section-toggle{
+ width:100%;
+ min-height:34px;
+ border:0;
+ border-bottom:1px solid #edf0f4;
+ background:transparent;
+ color:#222831;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:0 0 12px;
+ margin:0 0 18px;
+ text-align:left;
+ font-size:14px;
+ font-weight:700;
+ }
+ .app.process2-mode .mega-section-toggle .icon{
+ width:15px;
+ height:15px;
+ color:#7f8792;
+ transform:rotate(90deg);
+ transition:transform .16s ease;
+ }
+ .app.process2-mode .mega-section.collapsed .mega-section-toggle .icon{
+ transform:rotate(-90deg);
+ }
+ .app.process2-mode .mega-section.collapsed .mega-section-body{
+ display:none;
+ }
+ .app.process2-mode .mega-section-title{
+ margin-top:0;
+ font-weight:400;
+ }
+ .app.process2-mode .mega-items{
+ gap:12px 32px;
+ }
+ .workspace.menu-collapsed .side-head{
+ justify-content:center;
+ padding:0;
+ }
+ .workspace.menu-collapsed .sidebar{
+ width:72px;
+ }
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover{
+ width:228px;
+ box-shadow:8px 0 22px rgba(20,34,54,.08);
+ }
+ .workspace.menu-collapsed .side-head strong,
+ .workspace.menu-collapsed .root-title{
+ display:none;
+ }
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .side-head{
+ justify-content:space-between;
+ padding:0 25px 0 27px;
+ }
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .side-head strong,
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-title{
+ display:inline-flex;
+ }
+ .workspace.menu-collapsed .collapse-icon::before{
+ left:8px;
+ }
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .collapse-icon::before{
+ left:4px;
+ }
+ .workspace.menu-collapsed .cascade-menu{
+ margin-top:18px;
+ }
+ .workspace.menu-collapsed .root-item{
+ padding:0 10px;
+ }
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-item{
+ padding:0 14px;
+ }
+ .workspace.menu-collapsed .root-trigger{
+ justify-content:center;
+ padding:0;
+ }
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-trigger{
+ justify-content:space-between;
+ padding:0 13px;
+ }
+ .workspace.menu-collapsed .root-trigger-main{
+ justify-content:center;
+ gap:0;
+ }
+ .workspace.menu-collapsed.menu-hover-ready .sidebar:hover .root-trigger-main{
+ justify-content:flex-start;
+ gap:13px;
+ }
+ .workspace.menu-collapsed .flyout{
+ left:228px;
+ }
+ .main{
+ position:relative;
+ z-index:1;
+ min-width:0;
+ min-height:0;
+ background:var(--canvas);
+ overflow:auto;
+ }
+ .main::before{
+ content:"";
+ position:fixed;
+ left:228px;
+ right:0;
+ top:60px;
+ bottom:0;
+ background:#000;
+ opacity:0;
+ pointer-events:none;
+ z-index:20;
+ transition:opacity .16s ease;
+ }
+ .workspace.menu-collapsed .main::before{
+ left:72px;
+ }
+ .workspace.menu-collapsed.menu-hover-ready:has(.sidebar:hover) .main::before,
+ .workspace:has(.root-item:hover > .flyout) .main::before,
+ .workspace:has(.root-item:focus-within > .flyout) .main::before,
+ .workspace:has(.root-item.panel-open > .flyout) .main::before{
+ left:228px;
+ }
+ .workspace:has(.root-item:hover > .flyout) .main::before,
+ .workspace:has(.root-item:focus-within > .flyout) .main::before,
+ .workspace:has(.root-item.panel-open > .flyout) .main::before{
+ opacity:.4;
+ }
+ .tabs{
+ height:35px;
+ background:var(--side-bg);
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ color:#8d949e;
+ }
+ .tab{
+ height:35px;
+ padding:0 17px;
+ border-right:1px solid #edf0f4;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex:none;
+ font-size:12px;
+ }
+ .tab.active{
+ background:#f4f7fb;
+ color:#303740;
+ font-weight:600;
+ position:relative;
+ }
+ .tab.active::before{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ top:0;
+ height:2px;
+ background:var(--blue);
+ }
+ .tab-close{
+ width:14px;
+ height:14px;
+ color:#9aa2ad;
+ }
+ .tab-home{
+ padding-left:38px;
+ color:#838b96;
+ }
+ .workbench{
+ min-width:1500px;
+ padding:28px 28px 44px;
+ }
+ .filter-panel{
+ height:197px;
+ background:#fff;
+ border-radius:4px;
+ padding:24px 27px;
+ box-shadow:0 1px 0 rgba(17,29,48,.02);
+ }
+ .status-tabs{
+ height:31px;
+ display:flex;
+ align-items:flex-start;
+ gap:34px;
+ border-bottom:1px solid #edf0f4;
+ }
+ .status-tab{
+ position:relative;
+ height:31px;
+ border:0;
+ background:transparent;
+ color:#242a31;
+ padding:0 0 10px;
+ font-size:14px;
+ }
+ .status-tab.active{
+ color:var(--blue);
+ font-weight:700;
+ }
+ .status-tab.active::after{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:-1px;
+ height:3px;
+ background:var(--blue);
+ border-radius:3px 3px 0 0;
+ }
+ .badge{
+ min-width:30px;
+ height:20px;
+ padding:0 8px;
+ border-radius:10px;
+ display:inline-grid;
+ place-items:center;
+ margin-left:5px;
+ background:var(--red);
+ color:#fff;
+ font-size:12px;
+ font-weight:700;
+ vertical-align:1px;
+ }
+ .filter-grid{
+ margin-top:18px;
+ display:grid;
+ grid-template-columns:185px 185px 185px 185px 185px 185px 260px;
+ gap:17px 14px;
+ align-items:start;
+ }
+ .field{
+ height:37px;
+ border:1px solid #d9dde4;
+ background:#fff;
+ color:#a0a7b0;
+ padding:5px 11px;
+ display:grid;
+ grid-template-rows:12px 18px;
+ border-radius:2px;
+ position:relative;
+ }
+ .field.wide{width:280px}
+ .field label{
+ font-size:12px;
+ line-height:12px;
+ color:#9ea6b1;
+ }
+ .field span{
+ font-size:12px;
+ line-height:18px;
+ color:#b3bac3;
+ }
+ .field .icon{
+ position:absolute;
+ right:10px;
+ top:10px;
+ width:16px;
+ height:16px;
+ color:#b7bec8;
+ }
+ .date-field{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ height:37px;
+ border:1px solid #d9dde4;
+ border-radius:2px;
+ padding:0 10px;
+ color:#a5acb5;
+ }
+ .date-part{
+ min-width:86px;
+ display:grid;
+ gap:1px;
+ }
+ .date-part label{
+ font-size:12px;
+ line-height:12px;
+ }
+ .date-part span{
+ font-size:12px;
+ color:#b0b7c0;
+ }
+ .arrow-text{
+ color:#a7aeb8;
+ margin-top:14px;
+ }
+ .quick-row{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-top:19px;
+ }
+ .quick{
+ width:280px;
+ height:38px;
+ border:1px solid #d9dde4;
+ border-radius:2px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 11px;
+ color:#b0b7c0;
+ }
+ .quick strong{
+ display:block;
+ color:#9ca4af;
+ font-size:12px;
+ font-weight:400;
+ line-height:13px;
+ }
+ .quick span{
+ display:block;
+ font-size:12px;
+ line-height:16px;
+ }
+ .more-filter{
+ border:0;
+ background:transparent;
+ color:var(--blue);
+ font-size:12px;
+ }
+ .table-panel{
+ margin-top:20px;
+ background:#fff;
+ border-radius:4px;
+ padding:27px 27px 0;
+ min-height:820px;
+ overflow:hidden;
+ }
+ .table-toolbar{
+ height:38px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:17px;
+ }
+ .table-title{
+ font-size:14px;
+ font-weight:600;
+ color:#222831;
+ }
+ .toolbar-actions{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ }
+ .ghost-btn,
+ .primary-btn,
+ .small-icon-btn{
+ height:36px;
+ border-radius:2px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ border:1px solid #dce1e8;
+ background:#fff;
+ color:#2f3742;
+ padding:0 15px;
+ font-size:12px;
+ transition:background-color .16s ease,border-color .16s ease;
+ }
+ .ghost-btn:hover{background:#f7f9fc;border-color:#cfd6df}
+ .primary-btn{
+ border-color:var(--blue);
+ background:var(--blue);
+ color:#fff;
+ min-width:92px;
+ }
+ .primary-btn:hover{background:var(--blue-2)}
+ .small-icon-btn{
+ width:31px;
+ padding:0;
+ border-color:transparent;
+ }
+ .table-scroll{
+ overflow:auto;
+ border-top:1px solid #eef1f5;
+ max-height:760px;
+ }
+ table{
+ border-collapse:collapse;
+ width:100%;
+ min-width:1880px;
+ table-layout:fixed;
+ }
+ th{
+ height:58px;
+ background:#eaf3ff;
+ color:#2d333c;
+ font-weight:600;
+ font-size:12px;
+ text-align:left;
+ padding:0 18px;
+ white-space:nowrap;
+ }
+ td{
+ height:78px;
+ border-bottom:1px solid #edf0f4;
+ color:#2f3640;
+ padding:0 18px;
+ font-size:12px;
+ vertical-align:middle;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ }
+ tr:hover td{background:#fbfdff}
+ .link{
+ color:#1685ff;
+ font-weight:500;
+ white-space:normal;
+ line-height:20px;
+ }
+ .muted{color:#707987}
+ .thin{font-weight:400;color:#5e6673}
+ .col-code{width:132px}
+ .col-mo{width:142px}
+ .col-type{width:128px}
+ .col-proc{width:132px}
+ .col-order{width:142px}
+ .col-id{width:116px}
+ .col-model{width:134px}
+ .col-sup{width:126px}
+ .col-small{width:126px}
+ .col-desc{width:190px}
+ .col-tail{width:130px}
+ @media (max-width:900px){
+ html,body{min-width:0}
+ .topbar{gap:12px;padding:0 14px}
+ .brand-text,.top-nav,.top-divider,.global-search{display:none}
+ .workspace{grid-template-columns:220px minmax(900px,1fr)}
+ .workspace.menu-collapsed{grid-template-columns:72px minmax(900px,1fr)}
+ .workbench{padding:18px;min-width:900px}
+ .flyout{width:238px}
+ }
 </style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.4 7.6 16 4l-2.2 2h-3.6L8 4 3.6 7.6 6 11v8h12v-8l2.4-3.4Z"></path></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14.5 14.5 0 0 1 0 18"></path><path d="M12 3a14.5 14.5 0 0 0 0 18"></path></symbol>
-  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10"></path></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 10h18"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></symbol>
-  <symbol id="i-export" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M2 14h4"></path><path d="M10 8h4"></path><path d="M18 16h4"></path></symbol>
-  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></symbol>
-  <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M10 6V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"></path><rect x="3" y="6" width="18" height="15" rx="2"></rect><path d="M3 12h18"></path><path d="M12 12v2"></path></symbol>
-  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="M7 16v-5"></path><path d="M12 16V7"></path><path d="M17 16v-3"></path></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8-4.3-4.1 5.9-.9L12 3Z"></path></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></symbol>
+ <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.4 7.6 16 4l-2.2 2h-3.6L8 4 3.6 7.6 6 11v8h12v-8l2.4-3.4Z"></path></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14.5 14.5 0 0 1 0 18"></path><path d="M12 3a14.5 14.5 0 0 0 0 18"></path></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10"></path></symbol>
+ <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 10h18"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></symbol>
+ <symbol id="i-export" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M2 14h4"></path><path d="M10 8h4"></path><path d="M18 16h4"></path></symbol>
+ <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></symbol>
+ <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M10 6V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"></path><rect x="3" y="6" width="18" height="15" rx="2"></rect><path d="M3 12h18"></path><path d="M12 12v2"></path></symbol>
+ <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"></path><path d="M7 16v-5"></path><path d="M12 16V7"></path><path d="M17 16v-3"></path></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8-4.3-4.1 5.9-.9L12 3Z"></path></symbol>
 </svg>
 
 <div class="app">
-  <header class="topbar">
-    <div class="brand" aria-label="FS 制造运营管理平台">
-      <div class="fs-mark">FS</div>
-      <div class="brand-text">制造运营管理平台</div>
-    </div>
-    <div class="app-switch" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="top-divider"></div>
-    <nav class="top-nav" aria-label="顶部模块">
-      <a class="top-link" href="#">智能制程</a>
-      <a class="top-link active" href="#" data-menu-mode="quality">质量运营</a>
-      <a class="top-link" href="#" data-menu-mode="quality2">质量运营2</a>
-      <a class="top-link" href="#">设备管理</a>
-      <a class="top-link" href="#">供应商</a>
-      <a class="top-link" href="#">仓储物流</a>
-      <a class="top-link" href="#">平台运营</a>
-      <a class="top-link" href="#">产品研发</a>
-      <a class="top-link" href="#">全球生产</a>
-    </nav>
-    <div class="top-actions">
-      <label class="global-search">
-        <svg class="icon"><use href="#i-search"></use></svg>
-        <input type="text" placeholder="搜索 功能导航、来源单据号">
-      </label>
-      <div class="top-icon"><svg class="icon"><use href="#i-shirt"></use></svg></div>
-      <div class="top-icon"><svg class="icon"><use href="#i-globe"></use></svg></div>
-      <div class="profile">
-        <span class="avatar"></span>
-        <span>Warm.Meng</span>
-        <svg class="icon" style="width:15px;height:15px"><use href="#i-down"></use></svg>
-      </div>
-    </div>
-  </header>
+ <header class="topbar">
+ <div class="brand" aria-label="FS 制造运营管理平台">
+ <div class="fs-mark">FS</div>
+ <div class="brand-text">制造运营管理平台</div>
+ </div>
+ <div class="app-switch" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+ <div class="top-divider"></div>
+ <nav class="top-nav" aria-label="顶部模块">
+ <a class="top-link" href="#" data-menu-mode="process">智能制程</a>
+ <a class="top-link" href="#" data-menu-mode="process2">智能制程2</a>
+ <a class="top-link active" href="#" data-menu-mode="quality">质量运营</a>
+ <a class="top-link" href="#" data-menu-mode="quality2">质量运营2</a>
+ <a class="top-link" href="#">设备管理</a>
+ <a class="top-link" href="#">供应商</a>
+ <a class="top-link" href="#">仓储物流</a>
+ <a class="top-link" href="#">平台运营</a>
+ <a class="top-link" href="#">产品研发</a>
+ <a class="top-link" href="#">全球生产</a>
+ </nav>
+ <div class="top-actions">
+ <label class="global-search">
+ <svg class="icon"><use href="#i-search"></use></svg>
+ <input type="text" placeholder="搜索 功能导航、来源单据号">
+ </label>
+ <div class="top-icon"><svg class="icon"><use href="#i-shirt"></use></svg></div>
+ <div class="top-icon"><svg class="icon"><use href="#i-globe"></use></svg></div>
+ <div class="profile">
+ <span class="avatar"></span>
+ <span>Warm.Meng</span>
+ <svg class="icon" style="width:15px;height:15px"><use href="#i-down"></use></svg>
+ </div>
+ </div>
+ </header>
 
-  <div class="workspace menu-collapsed menu-hover-ready" id="workspaceShell">
-    <aside class="sidebar">
-      <div class="side-head">
-        <strong id="sideCurrent">质量运营</strong>
-        <button class="collapse-toggle" id="collapseToggle" type="button" aria-label="展开菜单" aria-expanded="false">
-          <span class="collapse-icon" aria-hidden="true"></span>
-        </button>
-      </div>
-      <ul class="cascade-menu" id="cascadeMenu" aria-label="质量运营菜单"></ul>
-    </aside>
+ <div class="workspace menu-collapsed menu-hover-ready" id="workspaceShell">
+ <aside class="sidebar">
+ <div class="side-head">
+ <strong id="sideCurrent">质量运营</strong>
+ <button class="collapse-toggle" id="collapseToggle" type="button" aria-label="展开菜单" aria-expanded="false">
+ <span class="collapse-icon" aria-hidden="true"></span>
+ </button>
+ </div>
+ <ul class="cascade-menu" id="cascadeMenu" aria-label="质量运营菜单"></ul>
+ </aside>
 
-    <main class="main">
-      <div class="tabs" aria-label="已打开页面">
-        <div class="tab tab-home">首页</div>
-        <div class="tab active"><span id="activeTabTitle">生产问题改善</span></div>
-      </div>
+ <main class="main">
+ <div class="tabs" aria-label="已打开页面">
+ <div class="tab tab-home">首页</div>
+ <div class="tab active"><span id="activeTabTitle">生产问题改善</span></div>
+ </div>
 
-      <section class="workbench">
-        <div class="filter-panel">
-          <div class="status-tabs">
-            <button class="status-tab active">全部</button>
-            <button class="status-tab">待审批<span class="badge">16</span></button>
-            <button class="status-tab">已拒绝</button>
-            <button class="status-tab">已完成</button>
-          </div>
-          <div class="filter-grid">
-            <div class="field"><label>反馈工序</label><span>请选择</span><svg class="icon"><use href="#i-down"></use></svg></div>
-            <div class="field"><label>问题等级</label><span>请选择</span></div>
-            <div class="field"><label>问题类型</label><span>请选择</span></div>
-            <div class="field"><label>问题责任方</label><span>请选择</span></div>
-            <div class="field"><label>处理进度</label><span>请选择</span></div>
-            <div class="field"><label>发起人</label><span>请选择</span><svg class="icon"><use href="#i-down"></use></svg></div>
-            <div class="date-field">
-              <div class="date-part"><label>发生时间</label><span>开始日期</span></div>
-              <span class="arrow-text">→</span>
-              <div class="date-part"><label>&nbsp;</label><span>结束日期</span></div>
-              <svg class="icon" style="width:16px;height:16px;color:#b5bdc6"><use href="#i-calendar"></use></svg>
-            </div>
-          </div>
-          <div class="quick-row">
-            <div class="quick">
-              <span><strong>快速检索</strong><span>流程编号/需求描述</span></span>
-              <svg class="icon" style="width:18px;height:18px;color:#b6bec8"><use href="#i-search"></use></svg>
-            </div>
-            <button class="more-filter">更多筛选</button>
-          </div>
-        </div>
+ <section class="workbench">
+ <div class="filter-panel">
+ <div class="status-tabs">
+ <button class="status-tab active">全部</button>
+ <button class="status-tab">待审批<span class="badge">16</span></button>
+ <button class="status-tab">已拒绝</button>
+ <button class="status-tab">已完成</button>
+ </div>
+ <div class="filter-grid">
+ <div class="field"><label>反馈工序</label><span>请选择</span><svg class="icon"><use href="#i-down"></use></svg></div>
+ <div class="field"><label>问题等级</label><span>请选择</span></div>
+ <div class="field"><label>问题类型</label><span>请选择</span></div>
+ <div class="field"><label>问题责任方</label><span>请选择</span></div>
+ <div class="field"><label>处理进度</label><span>请选择</span></div>
+ <div class="field"><label>发起人</label><span>请选择</span><svg class="icon"><use href="#i-down"></use></svg></div>
+ <div class="date-field">
+ <div class="date-part"><label>发生时间</label><span>开始日期</span></div>
+ <span class="arrow-text">→</span>
+ <div class="date-part"><label>&nbsp;</label><span>结束日期</span></div>
+ <svg class="icon" style="width:16px;height:16px;color:#b5bdc6"><use href="#i-calendar"></use></svg>
+ </div>
+ </div>
+ <div class="quick-row">
+ <div class="quick">
+ <span><strong>快速检索</strong><span>流程编号/需求描述</span></span>
+ <svg class="icon" style="width:18px;height:18px;color:#b6bec8"><use href="#i-search"></use></svg>
+ </div>
+ <button class="more-filter">更多筛选</button>
+ </div>
+ </div>
 
-        <div class="table-panel">
-          <div class="table-toolbar">
-            <h1 class="table-title" id="tableTitle">生产质量异常处理流程</h1>
-            <div class="toolbar-actions">
-              <button class="ghost-btn"><svg class="icon" style="width:16px;height:16px"><use href="#i-export"></use></svg>批量导出</button>
-              <button class="primary-btn"><svg class="icon" style="width:16px;height:16px"><use href="#i-plus"></use></svg>新增</button>
-              <button class="small-icon-btn" aria-label="列设置"><svg class="icon" style="width:18px;height:18px"><use href="#i-sliders"></use></svg></button>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th class="col-code">异常编号</th>
-                  <th class="col-mo">MO单号</th>
-                  <th class="col-type">产品类型</th>
-                  <th class="col-proc">反馈工序</th>
-                  <th class="col-order">订单号</th>
-                  <th class="col-id">产品ID</th>
-                  <th class="col-model">型号名</th>
-                  <th class="col-sup">供应商编号</th>
-                  <th class="col-small">问题类型</th>
-                  <th class="col-small">问题等级</th>
-                  <th class="col-small">问题责任方</th>
-                  <th class="col-desc">问题描述</th>
-                  <th class="col-tail">异常来源</th>
-                  <th class="col-tail">处理进度</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="link">YC202604160<br>16</span></td>
-                  <td>MO2512170...</td>
-                  <td>贴纸</td>
-                  <td>模块号码</td>
-                  <td>CG25121718...</td>
-                  <td>136142</td>
-                  <td>renee测试002</td>
-                  <td>057X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>XSAXSAX</td>
-                  <td>手动创建</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603250<br>15</span></td>
-                  <td>MO2601120...</td>
-                  <td>光纤模块</td>
-                  <td>终检（线下）</td>
-                  <td>CG26011250...</td>
-                  <td>11773</td>
-                  <td>SFP-GE-T</td>
-                  <td>FS018X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>11 1 [原厂SN...</td>
-                  <td>SOP导入</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603250<br>14</span></td>
-                  <td>MO2603170...</td>
-                  <td>高速线缆</td>
-                  <td>来料检测1</td>
-                  <td>CG26031709...</td>
-                  <td>40555</td>
-                  <td class="muted">--</td>
-                  <td>FS0041</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>11 1 [原厂SN...</td>
-                  <td>SOP导入</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603250<br>13</span></td>
-                  <td>MO2603240...</td>
-                  <td>写码板</td>
-                  <td>产品包装</td>
-                  <td>PCW202603...</td>
-                  <td>136142</td>
-                  <td class="muted">--</td>
-                  <td>057X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>1 1 [原厂SN] ...</td>
-                  <td>SOP导入</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603250<br>12</span></td>
-                  <td>MO2603240...</td>
-                  <td>写码板</td>
-                  <td>来料检测1</td>
-                  <td>PCW202603...</td>
-                  <td>136142</td>
-                  <td class="muted">--</td>
-                  <td>057X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>1 1 [原厂SN] ...</td>
-                  <td>SOP导入</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603250<br>11</span></td>
-                  <td>MO2603250...</td>
-                  <td>高速线缆</td>
-                  <td>来料检测1</td>
-                  <td>PCW202603...</td>
-                  <td>74600</td>
-                  <td class="muted">--</td>
-                  <td>241X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>问题描述 临时...</td>
-                  <td>SOP导入</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603250<br>10</span></td>
-                  <td>MO2603180...</td>
-                  <td>光纤模块</td>
-                  <td>来料检测1</td>
-                  <td>CG26031810...</td>
-                  <td>191879</td>
-                  <td class="muted">--</td>
-                  <td>112X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>1</td>
-                  <td>手动创建</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603180<br>09</span></td>
-                  <td>MO2603180...</td>
-                  <td>光纤模块</td>
-                  <td>贴标</td>
-                  <td>CG26031810...</td>
-                  <td>191879</td>
-                  <td class="muted">--</td>
-                  <td>112X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>12312</td>
-                  <td>手动创建</td>
-                  <td>待审批</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603180<br>08</span></td>
-                  <td>MO2512170...</td>
-                  <td>写码板</td>
-                  <td>贴标</td>
-                  <td>CG25121718...</td>
-                  <td>136142</td>
-                  <td>renee测试002</td>
-                  <td>057X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>测试一下附件...</td>
-                  <td>手动创建</td>
-                  <td>已完成</td>
-                </tr>
-                <tr>
-                  <td><span class="link">YC202603180<br>07</span></td>
-                  <td>MO2512170...</td>
-                  <td>写码板</td>
-                  <td>贴标</td>
-                  <td>CG25121718...</td>
-                  <td>136142</td>
-                  <td>renee测试002</td>
-                  <td>057X</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td class="muted">--</td>
-                  <td>测试一下附件...</td>
-                  <td>手动创建</td>
-                  <td>已完成</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
+ <div class="table-panel">
+ <div class="table-toolbar">
+ <h1 class="table-title" id="tableTitle">生产质量异常处理流程</h1>
+ <div class="toolbar-actions">
+ <button class="ghost-btn"><svg class="icon" style="width:16px;height:16px"><use href="#i-export"></use></svg>批量导出</button>
+ <button class="primary-btn"><svg class="icon" style="width:16px;height:16px"><use href="#i-plus"></use></svg>新增</button>
+ <button class="small-icon-btn" aria-label="列设置"><svg class="icon" style="width:18px;height:18px"><use href="#i-sliders"></use></svg></button>
+ </div>
+ </div>
+ <div class="table-scroll">
+ <table>
+ <thead>
+ <tr>
+ <th class="col-code">异常编号</th>
+ <th class="col-mo">MO单号</th>
+ <th class="col-type">产品类型</th>
+ <th class="col-proc">反馈工序</th>
+ <th class="col-order">订单号</th>
+ <th class="col-id">产品ID</th>
+ <th class="col-model">型号名</th>
+ <th class="col-sup">供应商编号</th>
+ <th class="col-small">问题类型</th>
+ <th class="col-small">问题等级</th>
+ <th class="col-small">问题责任方</th>
+ <th class="col-desc">问题描述</th>
+ <th class="col-tail">异常来源</th>
+ <th class="col-tail">处理进度</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><span class="link">YC202604160<br>16</span></td>
+ <td>MO2512170...</td>
+ <td>贴纸</td>
+ <td>模块号码</td>
+ <td>CG25121718...</td>
+ <td>136142</td>
+ <td>renee测试002</td>
+ <td>057X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>XSAXSAX</td>
+ <td>手动创建</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603250<br>15</span></td>
+ <td>MO2601120...</td>
+ <td>光纤模块</td>
+ <td>终检</td>
+ <td>CG26011250...</td>
+ <td>11773</td>
+ <td>SFP-GE-T</td>
+ <td>FS018X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>11 1 [原厂SN...</td>
+ <td>SOP导入</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603250<br>14</span></td>
+ <td>MO2603170...</td>
+ <td>高速线缆</td>
+ <td>来料检测1</td>
+ <td>CG26031709...</td>
+ <td>40555</td>
+ <td class="muted">--</td>
+ <td>FS0041</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>11 1 [原厂SN...</td>
+ <td>SOP导入</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603250<br>13</span></td>
+ <td>MO2603240...</td>
+ <td>写码板</td>
+ <td>产品包装</td>
+ <td>PCW202603...</td>
+ <td>136142</td>
+ <td class="muted">--</td>
+ <td>057X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>1 1 [原厂SN] ...</td>
+ <td>SOP导入</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603250<br>12</span></td>
+ <td>MO2603240...</td>
+ <td>写码板</td>
+ <td>来料检测1</td>
+ <td>PCW202603...</td>
+ <td>136142</td>
+ <td class="muted">--</td>
+ <td>057X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>1 1 [原厂SN] ...</td>
+ <td>SOP导入</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603250<br>11</span></td>
+ <td>MO2603250...</td>
+ <td>高速线缆</td>
+ <td>来料检测1</td>
+ <td>PCW202603...</td>
+ <td>74600</td>
+ <td class="muted">--</td>
+ <td>241X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>问题描述 临时...</td>
+ <td>SOP导入</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603250<br>10</span></td>
+ <td>MO2603180...</td>
+ <td>光纤模块</td>
+ <td>来料检测1</td>
+ <td>CG26031810...</td>
+ <td>191879</td>
+ <td class="muted">--</td>
+ <td>112X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>1</td>
+ <td>手动创建</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603180<br>09</span></td>
+ <td>MO2603180...</td>
+ <td>光纤模块</td>
+ <td>贴标</td>
+ <td>CG26031810...</td>
+ <td>191879</td>
+ <td class="muted">--</td>
+ <td>112X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>12312</td>
+ <td>手动创建</td>
+ <td>待审批</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603180<br>08</span></td>
+ <td>MO2512170...</td>
+ <td>写码板</td>
+ <td>贴标</td>
+ <td>CG25121718...</td>
+ <td>136142</td>
+ <td>renee测试002</td>
+ <td>057X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>测试一下附件...</td>
+ <td>手动创建</td>
+ <td>已完成</td>
+ </tr>
+ <tr>
+ <td><span class="link">YC202603180<br>07</span></td>
+ <td>MO2512170...</td>
+ <td>写码板</td>
+ <td>贴标</td>
+ <td>CG25121718...</td>
+ <td>136142</td>
+ <td>renee测试002</td>
+ <td>057X</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td class="muted">--</td>
+ <td>测试一下附件...</td>
+ <td>手动创建</td>
+ <td>已完成</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </section>
+ </main>
+ </div>
 </div>
 
 <script>
-  const menuData = [
-    {
-      title:"主页",
-      icon:"home",
-      home:true
-    },
-    {
-      title:"系统配置",
-      icon:"settings",
-      children:[
-        {title:"质量数字平台"},
-        {title:"数字质量管理"},
-        {title:"产品质量",children:["检验项目维护","检验标准维护","检验方案维护","抽样方案维护","新品ID文件维护"]},
-        {title:"供应商质量",children:["供应商出货类型维护","出货文件类型维护","供应商标准三率维护","供应商生产流程稽核维护"]},
-        {title:"生产质量",children:["标准三率项目维护","产品抽检项目维护","首件检验项目维护","首件检验方案维护"]},
-        {title:"客户质量",children:["CQE产品分类绑定","售后改善流程制定"]}
-      ]
-    },
-    {
-      title:"业务中心",
-      icon:"briefcase",
-      active:true,
-      children:[
-        {title:"3w美元订单中心"},
-        {title:"产品质量",children:["产品开发质量管理"]},
-        {title:"测试中心",children:["测试工单","失效分析"]},
-        {title:"供应商质量",children:["供应商目录","采购订单列表","供应商出货报告","新品文件管理","提案改善管理","供应商标准三率稽核","供应商标准三率稽核问题","供应商生产流程稽核","供应商生产流程稽核问题","OBA检验单","OBA问题改善","OBA改善任务（旧）","不良品评审","不良品处理（旧）","来料问题改善"]},
-        {title:"生产质量",children:["生产问题改善","标准三率稽核","标准三率稽核问题","产品抽检","产品抽检问题","首件检验单"]},
-        {title:"客户质量",children:["退换货售后工单","售后问题改善","售后风险品排查"]}
-      ]
-    },
-    {
-      title:"数据中心",
-      icon:"database",
-      children:[
-        {title:"产品质量"},
-        {title:"测试中心"},
-        {title:"供应商质量"},
-        {title:"生产质量"},
-        {title:"客户质量",children:["客户质量业务看板"]}
-      ]
-    },
-    {
-      title:"质量仪表盘",
-      icon:"chart",
-      children:[
-        {title:"质量数字平台"},
-        {title:"产品质量"},
-        {title:"测试中心"},
-        {title:"供应商质量",children:["供应商目录仪表盘","光模块来料质量仪表盘","供应商生产流程稽核仪表盘","OBA检验仪表盘","供应商标准三率仪表盘"]},
-        {title:"生产质量",children:["首件检验仪表盘","标准三率仪表盘","产品抽检仪表盘"]},
-        {title:"客户质量",children:["退换货售后仪表盘"]}
-      ]
-    }
-  ];
+ const menuData = [
+ {
+ title:"主页",
+ icon:"home",
+ home:true
+ },
+ {
+ title:"系统配置",
+ icon:"settings",
+ children:[
+ {title:"质量数字平台"},
+ {title:"数字质量管理"},
+ {title:"产品质量",children:["检验项目维护","检验标准维护","检验方案维护","抽样方案维护","新品ID文件维护"]},
+ {title:"供应商质量",children:["供应商出货类型维护","出货文件类型维护","供应商标准三率维护","供应商生产流程稽核维护"]},
+ {title:"生产质量",children:["标准三率项目维护","产品抽检项目维护","首件检验项目维护","首件检验方案维护"]},
+ {title:"客户质量",children:["CQE产品分类绑定","售后改善流程制定"]}
+ ]
+ },
+ {
+ title:"业务中心",
+ icon:"briefcase",
+ active:true,
+ children:[
+ {title:"3w美元订单中心"},
+ {title:"产品质量",children:["产品开发质量管理"]},
+ {title:"测试中心",children:["测试工单","失效分析"]},
+ {title:"供应商质量",children:["供应商目录","采购订单列表","供应商出货报告","新品文件管理","提案改善管理","供应商标准三率稽核","供应商标准三率稽核问题","供应商生产流程稽核","供应商生产流程稽核问题","OBA检验单","OBA问题改善","OBA改善任务","不良品评审","不良品处理","来料问题改善"]},
+ {title:"生产质量",children:["生产问题改善","标准三率稽核","标准三率稽核问题","产品抽检","产品抽检问题","首件检验单"]},
+ {title:"客户质量",children:["退换货售后工单","售后问题改善","售后风险品排查"]}
+ ]
+ },
+ {
+ title:"数据中心",
+ icon:"database",
+ children:[
+ {title:"产品质量"},
+ {title:"测试中心"},
+ {title:"供应商质量"},
+ {title:"生产质量"},
+ {title:"客户质量",children:["客户质量业务看板"]}
+ ]
+ },
+ {
+ title:"质量仪表盘",
+ icon:"chart",
+ children:[
+ {title:"质量数字平台"},
+ {title:"产品质量"},
+ {title:"测试中心"},
+ {title:"供应商质量",children:["供应商目录仪表盘","光模块来料质量仪表盘","供应商生产流程稽核仪表盘","OBA检验仪表盘","供应商标准三率仪表盘"]},
+ {title:"生产质量",children:["首件检验仪表盘","标准三率仪表盘","产品抽检仪表盘"]},
+ {title:"客户质量",children:["退换货售后仪表盘"]}
+ ]
+ }
+ ];
 
-  const iconSymbol = {
-    home:"#i-home",
-    settings:"#i-settings",
-    briefcase:"#i-briefcase",
-    database:"#i-database",
-    chart:"#i-chart"
-  };
-  const terminalIconSymbols = ["#i-briefcase", "#i-calendar", "#i-chart", "#i-database", "#i-settings", "#i-home", "#i-star", "#i-export"];
+ const processMenuData = [
+ {
+ title:"MES",
+ icon:"briefcase",
+ active:true,
+ children:[
+ {
+ title:"生产计划管理",
+ children:[
+ {title:"APS排产",children:["计划排产","前置排程"]},
+ {title:"工单管理",children:["工单记录","工单变更记录"]}
+ ]
+ },
+ {
+ title:"工艺管理",
+ children:["工艺路线","工作中心","BOM管理","标准工时","工序管理"]
+ },
+ {
+ title:"生产物料管理",
+ children:["制程物料准备","线边仓库存管理","物料转运"]
+ },
+ {
+ title:"生产过程管理",
+ children:["生产领料单","来料检验单","工序作业单","制程测试报告回传OMS","写码序列号管理，避免序列号重复使用","生产退料单","生产补料单","SN&License管理","生产订单","生产检验单","任务执行周转时间预警","首件检验单","安灯系统","人员排班"]
+ },
+ {
+ title:"数据查询",
+ children:["良率报表","配置表查询","工序在制品查询","生产记录查询","工单完成报表"]
+ },
+ {
+ title:"看板管理",
+ children:[
+ "排产计划看板",
+ "设备状态看板",
+ "异常处理看板",
+ "库存处理看板",
+ "人员绩效看板",
+ {title:"6S看板",children:["可视化平台配置","现场6S数据可视化平台"]}
+ ]
+ }
+ ]
+ }
+ ];
 
-  const appShell = document.querySelector(".app");
-  const topModeLinks = document.querySelectorAll(".top-link[data-menu-mode]");
-  const menuRoot = document.querySelector("#cascadeMenu");
-  const workspaceShell = document.querySelector("#workspaceShell");
-  const sidebar = document.querySelector(".sidebar");
-  const collapseToggle = document.querySelector("#collapseToggle");
-  const sideCurrent = document.querySelector("#sideCurrent");
-  const activeTabTitle = document.querySelector("#activeTabTitle");
-  const tableTitle = document.querySelector("#tableTitle");
+ const iconSymbol = {
+ home:"#i-home",
+ settings:"#i-settings",
+ briefcase:"#i-briefcase",
+ database:"#i-database",
+ chart:"#i-chart"
+ };
+ const terminalIconSymbols = ["#i-briefcase", "#i-calendar", "#i-chart", "#i-database", "#i-settings", "#i-home", "#i-star", "#i-export"];
 
-  function svgIcon(symbol, extraClass = ""){
-    return `<svg class="icon ${extraClass}"><use href="${symbol}"></use></svg>`;
-  }
+ const appShell = document.querySelector(".app");
+ const topbar = document.querySelector(".topbar");
+ const topModeLinks = document.querySelectorAll(".top-link[data-menu-mode]");
+ let currentMenuData = menuData;
+ let currentMenuMode = "quality";
+ const menuRoot = document.querySelector("#cascadeMenu");
+ const workspaceShell = document.querySelector("#workspaceShell");
+ const sidebar = document.querySelector(".sidebar");
+ const mainPanel = document.querySelector(".main");
+ const collapseToggle = document.querySelector("#collapseToggle");
+ const sideCurrent = document.querySelector("#sideCurrent");
+ const activeTabTitle = document.querySelector("#activeTabTitle");
+ const tableTitle = document.querySelector("#tableTitle");
 
-  function terminalIcon(index){
-    const tone = index % 3 === 1 ? "teal" : "";
-    return `<span class="mega-item-icon ${tone}">${svgIcon(terminalIconSymbols[index % terminalIconSymbols.length])}</span>`;
-  }
+ function svgIcon(symbol, extraClass = ""){
+ return `<svg class="icon ${extraClass}"><use href="${symbol}"></use></svg>`;
+ }
 
-  function getTerminalItems(second){
-    return Array.isArray(second.children) && second.children.length ? second.children : [second.title];
-  }
+ function terminalIcon(index){
+ const tone = index % 3 === 1 ? "teal" : "";
+ return `<span class="mega-item-icon ${tone}">${svgIcon(terminalIconSymbols[index % terminalIconSymbols.length])}</span>`;
+ }
 
-  function hasFourthLevel(group){
-    return group.children?.some(second =>
-      Array.isArray(second.children) && second.children.some(item => typeof item === "object" && Array.isArray(item.children))
-    );
-  }
+ function getTerminalItems(second){
+ return Array.isArray(second.children) && second.children.length ? second.children : [second.title];
+ }
 
-  function normalizeTerminalLabel(item){
-    return typeof item === "object" ? item.title : item;
-  }
+ function hasFourthLevel(group){
+ return group.children?.some(second =>
+ Array.isArray(second.children) && second.children.some(item => typeof item === "object" && Array.isArray(item.children))
+ );
+ }
 
-  function renderMegaItems(items, groupTitle, secondTitle, seedIndex){
-    return `
-      <ul class="mega-items ${items.length > 8 ? "long" : ""}">
-        ${items.map((item, itemIndex) => {
-          const label = normalizeTerminalLabel(item);
-          return `
-            <li class="mega-item">
-              <button class="mega-item-btn menu-action" data-root="${groupTitle}" data-second="${secondTitle}" data-third="${label}">
-                ${terminalIcon(seedIndex + itemIndex)}
-                <span>${label}</span>
-              </button>
-            </li>
-          `;
-        }).join("")}
-      </ul>
-    `;
-  }
+ function normalizeTerminalLabel(item){
+ return typeof item === "object" ? item.title : item;
+ }
 
-  function chooseTitle(label){
-    if(label.includes("仪表盘")) return `${label}`;
-    if(label.includes("维护")) return `${label}`;
-    if(label.includes("管理")) return `${label}`;
-    if(label.includes("改善")) return `${label}流程`;
-    return `${label}`;
-  }
+ function renderMegaItems(items, groupTitle, secondTitle, seedIndex){
+ return `
+ <ul class="mega-items ${items.length > 8 ? "long" : ""}">
+ ${items.map((item, itemIndex) => {
+ const label = normalizeTerminalLabel(item);
+ return `
+ <li class="mega-item">
+ <button class="mega-item-btn menu-action" data-root="${groupTitle}" data-second="${secondTitle}" data-third="${label}">
+ ${terminalIcon(seedIndex + itemIndex)}
+ <span>${label}</span>
+ </button>
+ </li>
+ `;
+ }).join("")}
+ </ul>
+ `;
+ }
 
-  function setActive(button){
-    document.querySelectorAll(".root-item").forEach(item=>item.classList.remove("active"));
-    const rootItem = button.closest(".root-item");
-    if(rootItem) rootItem.classList.add("active");
-    const root = button.dataset.root || "质量运营";
-    const second = button.dataset.second || "";
-    const third = button.dataset.third || "";
-    const title = third || second || root;
-    activeTabTitle.textContent = title;
-    tableTitle.textContent = chooseTitle(title);
-  }
+ function renderProcess2Section(second, groupTitle, secondIndex){
+ const terminals = getTerminalItems(second);
+ const directItems = terminals.filter(item => typeof item !== "object");
+ const groupedItems = terminals.filter(item => typeof item === "object" && Array.isArray(item.children));
+ const sectionBody = `
+ ${directItems.length ? `
+ <div class="mega-subsection">
+ ${renderMegaItems(directItems, groupTitle, second.title, secondIndex)}
+ </div>
+ ` : ""}
+ ${groupedItems.map((third, thirdIndex) => `
+ <div class="mega-subsection">
+ <h3 class="mega-section-title">${third.title}</h3>
+ ${renderMegaItems(third.children, groupTitle, third.title, secondIndex + thirdIndex)}
+ </div>
+ `).join("")}
+ `;
+ return `
+ <section class="mega-section mega-collapsible">
+ <button class="mega-section-toggle" type="button" aria-expanded="true">
+ <span>${second.title}</span>
+ ${svgIcon("#i-chevron")}
+ </button>
+ <div class="mega-section-body">
+ ${sectionBody}
+ </div>
+ </section>
+ `;
+ }
 
-  function renderMenu(){
-    menuRoot.innerHTML = menuData.map((group, groupIndex) => {
-      if(group.home){
-        return `
-          <li class="root-item">
-            <button class="root-trigger menu-action" data-root="${group.title}">
-              <span class="root-trigger-main">
-                ${svgIcon(iconSymbol[group.icon])}
-                <span class="root-title">${group.title}</span>
-              </span>
-            </button>
-          </li>
-        `;
-      }
-      const hasLevelFour = hasFourthLevel(group);
-      const categories = hasLevelFour ? group.children.map((second, secondIndex) => {
-        const sectionId = `section-${groupIndex}-${secondIndex}`;
-        return `
-          <button class="mega-cat ${secondIndex === 0 ? "active" : ""}" type="button" data-filter="${sectionId}">
-            <span>${second.title}</span>
-            ${svgIcon("#i-chevron")}
-          </button>
-        `;
-      }).join("") : "";
-      const contentChildren = group.children
-        .map((second, secondIndex) => ({second, secondIndex, terminalCount:getTerminalItems(second).length}))
-        .sort((a, b) => {
-          if(hasLevelFour) return a.secondIndex - b.secondIndex;
-          const aLong = a.terminalCount > 8 ? 1 : 0;
-          const bLong = b.terminalCount > 8 ? 1 : 0;
-          return aLong - bLong || a.secondIndex - b.secondIndex;
-        });
-      const sections = contentChildren.map(({second, secondIndex}) => {
-        const sectionId = `section-${groupIndex}-${secondIndex}`;
-        const terminals = getTerminalItems(second);
-        const sectionActiveClass = hasLevelFour && secondIndex === 0 ? " active" : "";
-        const sectionBody = hasLevelFour
-          ? terminals.map((third, thirdIndex) => {
-              if(typeof third === "object" && Array.isArray(third.children)){
-                return `
-                  <div class="mega-subsection">
-                    <h3 class="mega-section-title">${third.title}</h3>
-                    ${renderMegaItems(third.children, group.title, third.title, secondIndex + thirdIndex)}
-                  </div>
-                `;
-              }
-              return `
-                <div class="mega-subsection">
-                  <h3 class="mega-section-title">${second.title}</h3>
-                  ${renderMegaItems([third], group.title, second.title, secondIndex + thirdIndex)}
-                </div>
-              `;
-            }).join("")
-          : `
-              <h3 class="mega-section-title">${second.title}</h3>
-              ${renderMegaItems(terminals, group.title, second.title, secondIndex)}
-            `;
-        return `
-          <section class="mega-section${sectionActiveClass}" data-section="${sectionId}">
-            ${sectionBody}
-          </section>
-        `;
-      }).join("");
-      const panelMode = hasLevelFour ? "has-cats is-filtered" : "no-cats";
-      const defaultFilter = hasLevelFour ? ` data-default-filter="section-${groupIndex}-0"` : "";
-      return `
-        <li class="root-item ${group.active ? "active" : ""}">
-          <button class="root-trigger menu-action" data-root="${group.title}">
-            <span class="root-trigger-main">
-              ${svgIcon(iconSymbol[group.icon])}
-              <span class="root-title">${group.title}</span>
-            </span>
-          </button>
-          <div class="flyout" role="menu">
-            <div class="flyout-head">
-              <span class="flyout-head-title">
-                ${svgIcon(iconSymbol[group.icon])}
-                <span>${group.title}</span>
-              </span>
-            </div>
-            <div class="mega-panel ${panelMode}"${defaultFilter}>
-              ${hasLevelFour ? `<div class="mega-cats" aria-label="${group.title} 二级分类">${categories}</div>` : ""}
-              <div class="mega-content">${sections}</div>
-            </div>
-          </div>
-        </li>
-      `;
-    }).join("");
+ function chooseTitle(label){
+ if(label.includes("仪表盘")) return `${label}`;
+ if(label.includes("维护")) return `${label}`;
+ if(label.includes("管理")) return `${label}`;
+ if(label.includes("改善")) return `${label}流程`;
+ return `${label}`;
+ }
 
-    menuRoot.querySelectorAll(".menu-action").forEach(button => {
-      button.addEventListener("click", () => setActive(button));
-    });
-    menuRoot.querySelectorAll(".mega-panel").forEach(panel => {
-      panel.addEventListener("mouseleave", () => setMegaFilter(panel, panel.dataset.defaultFilter || "all"));
-    });
-    menuRoot.querySelectorAll(".mega-cat").forEach(button => {
-      const panel = button.closest(".mega-panel");
-      const filter = button.dataset.filter;
-      button.addEventListener("mouseenter", () => setMegaFilter(panel, filter));
-      button.addEventListener("focus", () => setMegaFilter(panel, filter));
-      button.addEventListener("click", () => setMegaFilter(panel, filter));
-    });
-  }
+ function setActive(button){
+ document.querySelectorAll(".root-item").forEach(item=>item.classList.remove("active"));
+ const rootItem = button.closest(".root-item");
+ if(rootItem) rootItem.classList.add("active");
+ const root = button.dataset.root || "质量运营";
+ const second = button.dataset.second || "";
+ const third = button.dataset.third || "";
+ const title = third || second || root;
+ activeTabTitle.textContent = title;
+ tableTitle.textContent = chooseTitle(title);
+ }
 
-  function setMegaFilter(panel, filter){
-    const showAll = filter === "all";
-    panel.classList.toggle("is-filtered", !showAll);
-    panel.querySelectorAll(".mega-cat").forEach(button => {
-      button.classList.toggle("active", button.dataset.filter === filter);
-    });
-    panel.querySelectorAll(".mega-section").forEach(section => {
-      section.classList.toggle("active", !showAll && section.dataset.section === filter);
-    });
-  }
+ function openRootPanel(rootItem){
+ if(!rootItem || !rootItem.querySelector(".flyout")) return;
+ menuRoot.querySelectorAll(".root-item").forEach(item => {
+ if(item !== rootItem) item.classList.remove("panel-dismissed");
+ });
+ if(rootItem.classList.contains("panel-dismissed")) return;
+ menuRoot.querySelectorAll(".root-item").forEach(item => item.classList.remove("panel-open"));
+ rootItem.classList.add("panel-open");
+ }
 
-  renderMenu();
+ function closeRootPanels(){
+ menuRoot.querySelectorAll(".root-item").forEach(item => item.classList.remove("panel-open"));
+ }
 
-  topModeLinks.forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      const isQuality2 = link.dataset.menuMode === "quality2";
-      topModeLinks.forEach(item => item.classList.toggle("active", item === link));
-      appShell.classList.toggle("quality2-mode", isQuality2);
-      sideCurrent.textContent = link.textContent.trim();
-    });
-  });
+ function renderMenu(){
+ menuRoot.innerHTML = currentMenuData.map((group, groupIndex) => {
+ if(group.home){
+ return `
+ <li class="root-item">
+ <button class="root-trigger menu-action" data-root="${group.title}">
+ <span class="root-trigger-main">
+ ${svgIcon(iconSymbol[group.icon])}
+ <span class="root-title">${group.title}</span>
+ </span>
+ </button>
+ </li>
+ `;
+ }
+ if(currentMenuMode === "process2"){
+ const sections = group.children.map((second, secondIndex) => renderProcess2Section(second, group.title, secondIndex)).join("");
+ return `
+ <li class="root-item ${group.active ? "active" : ""}">
+ <button class="root-trigger menu-action" data-root="${group.title}">
+ <span class="root-trigger-main">
+ ${svgIcon(iconSymbol[group.icon])}
+ <span class="root-title">${group.title}</span>
+ </span>
+ </button>
+ <div class="flyout" role="menu">
+ <div class="flyout-head">
+ <span class="flyout-head-title">
+ ${svgIcon(iconSymbol[group.icon])}
+ <span>${group.title}</span>
+ </span>
+ <button class="flyout-close" type="button" aria-label="关闭菜单面板">${svgIcon("#i-close")}</button>
+ </div>
+ <div class="mega-panel no-cats">
+ <div class="mega-content">${sections}</div>
+ </div>
+ </div>
+ </li>
+ `;
+ }
+ const hasLevelFour = hasFourthLevel(group);
+ const categories = hasLevelFour ? group.children.map((second, secondIndex) => {
+ const sectionId = `section-${groupIndex}-${secondIndex}`;
+ return `
+ <button class="mega-cat ${secondIndex === 0 ? "active" : ""}" type="button" data-filter="${sectionId}">
+ <span>${second.title}</span>
+ ${svgIcon("#i-chevron")}
+ </button>
+ `;
+ }).join("") : "";
+ const contentChildren = group.children
+ .map((second, secondIndex) => ({second, secondIndex, terminalCount:getTerminalItems(second).length}))
+ .sort((a, b) => {
+ if(hasLevelFour) return a.secondIndex - b.secondIndex;
+ const aLong = a.terminalCount > 8 ? 1 : 0;
+ const bLong = b.terminalCount > 8 ? 1 : 0;
+ return aLong - bLong || a.secondIndex - b.secondIndex;
+ });
+ const sections = contentChildren.map(({second, secondIndex}) => {
+ const sectionId = `section-${groupIndex}-${secondIndex}`;
+ const terminals = getTerminalItems(second);
+ const sectionActiveClass = hasLevelFour && secondIndex === 0 ? " active" : "";
+ let sectionBody = `
+ <h3 class="mega-section-title">${second.title}</h3>
+ ${renderMegaItems(terminals, group.title, second.title, secondIndex)}
+ `;
+ if(hasLevelFour){
+ const directItems = terminals.filter(item => typeof item !== "object");
+ const groupedItems = terminals.filter(item => typeof item === "object" && Array.isArray(item.children));
+ sectionBody = `
+ ${directItems.length ? `
+ <div class="mega-subsection">
+ <h3 class="mega-section-title">${second.title}</h3>
+ ${renderMegaItems(directItems, group.title, second.title, secondIndex)}
+ </div>
+ ` : ""}
+ ${groupedItems.map((third, thirdIndex) => `
+ <div class="mega-subsection">
+ <h3 class="mega-section-title">${third.title}</h3>
+ ${renderMegaItems(third.children, group.title, third.title, secondIndex + thirdIndex)}
+ </div>
+ `).join("")}
+ `;
+ }
+ return `
+ <section class="mega-section${sectionActiveClass}" data-section="${sectionId}">
+ ${sectionBody}
+ </section>
+ `;
+ }).join("");
+ const panelMode = hasLevelFour ? "has-cats is-filtered" : "no-cats";
+ const defaultFilter = hasLevelFour ? ` data-default-filter="section-${groupIndex}-0"` : "";
+ return `
+ <li class="root-item ${group.active ? "active" : ""}">
+ <button class="root-trigger menu-action" data-root="${group.title}">
+ <span class="root-trigger-main">
+ ${svgIcon(iconSymbol[group.icon])}
+ <span class="root-title">${group.title}</span>
+ </span>
+ </button>
+ <div class="flyout" role="menu">
+ <div class="flyout-head">
+ <span class="flyout-head-title">
+ ${svgIcon(iconSymbol[group.icon])}
+ <span>${group.title}</span>
+ </span>
+ <button class="flyout-close" type="button" aria-label="关闭菜单面板">${svgIcon("#i-close")}</button>
+ </div>
+ <div class="mega-panel ${panelMode}"${defaultFilter}>
+ ${hasLevelFour ? `<div class="mega-cats" aria-label="${group.title} 二级分类">${categories}</div>` : ""}
+ <div class="mega-content">${sections}</div>
+ </div>
+ </div>
+ </li>
+ `;
+ }).join("");
 
-  collapseToggle.addEventListener("click", () => {
-    const collapsed = workspaceShell.classList.toggle("menu-collapsed");
-    workspaceShell.classList.remove("menu-hover-ready");
-    collapseToggle.setAttribute("aria-expanded", String(!collapsed));
-    collapseToggle.setAttribute("aria-label", collapsed ? "展开菜单" : "收起菜单");
-    collapseToggle.blur();
-  });
+ menuRoot.querySelectorAll(".menu-action").forEach(button => {
+ button.addEventListener("click", () => setActive(button));
+ });
+ menuRoot.querySelectorAll(".root-item").forEach(item => {
+ item.addEventListener("mouseenter", () => openRootPanel(item));
+ item.addEventListener("mouseleave", () => item.classList.remove("panel-dismissed"));
+ item.addEventListener("focusin", () => openRootPanel(item));
+ });
+ menuRoot.querySelectorAll(".flyout-close").forEach(icon => {
+ icon.addEventListener("click", event => {
+ event.preventDefault();
+ event.stopPropagation();
+ const rootItem = icon.closest(".root-item");
+ if(rootItem) rootItem.classList.add("panel-dismissed");
+ closeRootPanels();
+ });
+ });
+ menuRoot.querySelectorAll(".mega-panel").forEach(panel => {
+ panel.addEventListener("mouseleave", () => setMegaFilter(panel, panel.dataset.defaultFilter || "all"));
+ });
+ menuRoot.querySelectorAll(".mega-cat").forEach(button => {
+ const panel = button.closest(".mega-panel");
+ const filter = button.dataset.filter;
+ button.addEventListener("mouseenter", () => setMegaFilter(panel, filter));
+ button.addEventListener("focus", () => setMegaFilter(panel, filter));
+ button.addEventListener("click", () => setMegaFilter(panel, filter));
+ });
+ menuRoot.querySelectorAll(".mega-section-toggle").forEach(button => {
+ button.addEventListener("click", () => {
+ const section = button.closest(".mega-section");
+ const collapsed = section.classList.toggle("collapsed");
+ button.setAttribute("aria-expanded", String(!collapsed));
+ });
+ });
+ }
 
-  sidebar.addEventListener("mouseleave", () => {
-    if(workspaceShell.classList.contains("menu-collapsed")){
-      workspaceShell.classList.add("menu-hover-ready");
-    }
-  });
+ function setMegaFilter(panel, filter){
+ const showAll = filter === "all";
+ panel.classList.toggle("is-filtered", !showAll);
+ panel.querySelectorAll(".mega-cat").forEach(button => {
+ button.classList.toggle("active", button.dataset.filter === filter);
+ });
+ panel.querySelectorAll(".mega-section").forEach(section => {
+ section.classList.toggle("active", !showAll && section.dataset.section === filter);
+ });
+ }
+
+ renderMenu();
+
+ topModeLinks.forEach(link => {
+ link.addEventListener("click", event => {
+ event.preventDefault();
+ const mode = link.dataset.menuMode;
+ const isQuality2 = mode === "quality2" || mode === "process2";
+ topModeLinks.forEach(item => item.classList.toggle("active", item === link));
+ appShell.classList.toggle("quality2-mode", isQuality2);
+ appShell.classList.toggle("process2-mode", mode === "process2");
+ currentMenuMode = mode;
+ currentMenuData = mode === "process" || mode === "process2" ? processMenuData : menuData;
+ closeRootPanels();
+ renderMenu();
+ sideCurrent.textContent = link.textContent.trim();
+ });
+ });
+
+ mainPanel.addEventListener("mouseenter", () => {
+ closeRootPanels();
+ });
+
+ topbar.addEventListener("mouseenter", () => {
+ closeRootPanels();
+ });
+
+ collapseToggle.addEventListener("click", () => {
+ const collapsed = workspaceShell.classList.toggle("menu-collapsed");
+ workspaceShell.classList.remove("menu-hover-ready");
+ collapseToggle.setAttribute("aria-expanded", String(!collapsed));
+ collapseToggle.setAttribute("aria-label", collapsed ? "展开菜单" : "收起菜单");
+ collapseToggle.blur();
+ });
+
+ sidebar.addEventListener("mouseleave", () => {
+ if(workspaceShell.classList.contains("menu-collapsed")){
+ workspaceShell.classList.add("menu-hover-ready");
+ }
+ });
 </script>
 </body>
 </html>
